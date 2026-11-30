@@ -31,13 +31,22 @@ npm install
 npm run dev
 ```
 
+## Accessibility
+
+Every semantic color pair is checked against **WCAG 2.2 AA** in light and dark theme
+(text ≥ 4.5:1, borders/icons/focus ≥ 3:1). The check runs on every build and fails it on a regression:
+
+```bash
+npm run check:contrast
+```
+
 ## Using tokens
 
 Only design-system values exist — Tailwind's default palette is removed.
 
 | Need | Class examples |
 |---|---|
-| Color | `bg-background-default`, `bg-background-surface`, `text-text-primary`, `border-border-focus`, `bg-element-button` |
+| Color | `bg-background-default`, `bg-background-surface`, `text-text-primary`, `text-text-secondary`, `border-border-strong` (inputs), `border-border-default` (dividers), `bg-element-button` + `text-text-on-color`, `bg-state-error` + `text-text-on-state` |
 | Typography | `type-heading-semibold-m`, `type-body-regular-s`, `type-caption-s`, `type-display` (responsive) |
 | Spacing | `p-md`, `gap-sm`, `mt-2xl` (xxs 4 · xs 8 · sm 16 · md 24 · lg 32 · xl 40 · 2xl 48) |
 | Radius | `rounded-sm`, `rounded-md`, `rounded-full` |
