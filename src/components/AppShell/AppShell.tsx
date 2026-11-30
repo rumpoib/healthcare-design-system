@@ -46,7 +46,7 @@ export function AppShell({ nav, title, actions, children, className }: AppShellP
   return (
     <div className={cn('min-h-screen bg-background-default text-text-primary desktop:grid desktop:grid-cols-[303px_1fr]', className)}>
       {/* Desktop navigation */}
-      <div className="hidden desktop:block">
+      <div className="hidden bg-background-surface desktop:block">
         <div className="sticky top-0 h-screen">{nav}</div>
       </div>
 

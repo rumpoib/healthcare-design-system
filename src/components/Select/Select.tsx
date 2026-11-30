@@ -162,7 +162,7 @@ export function Select({
                 {isSelected && (
                   // Check mark so selection is not shown by color alone (WCAG 1.4.1).
                   <Icon
-                    name="check-filled"
+                    name="checkbox-checked"
                     size={24}
                     style={{ ['--icon-inner' as string]: 'var(--ds-color-option-selected)' }}
                   />

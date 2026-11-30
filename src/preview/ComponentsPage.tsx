@@ -65,7 +65,7 @@ export function ComponentsPage() {
         </div>
         <div className="flex items-end gap-sm">
           <Icon name="home" size={16} /> <Icon name="home" size={24} /> <Icon name="home" size={32} />
-          <Icon name="error" className="text-state-error" /> <Icon name="check-filled" className="text-state-success" />
+          <Icon name="error" className="text-state-error" /> <Icon name="checkbox-checked" className="text-state-success" />
           <Label>16 / 24 / 32 · color via text-*</Label>
         </div>
       </Section>

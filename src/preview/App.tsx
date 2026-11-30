@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { ComponentsPage } from './ComponentsPage';
 import { ExamplePage } from './ExamplePage';
 import { TokensPage } from './TokensPage';
+import { AppointmentsScreen } from '../screens/AppointmentsScreen';
 
-type Tab = 'components' | 'tokens' | 'example';
+type Tab = 'components' | 'tokens' | 'example' | 'appointments';
 
 export function App() {
   const params = new URLSearchParams(location.search);
@@ -14,6 +15,7 @@ export function App() {
   }, [dark]);
 
   if (tab === 'example') return <ExamplePage />;
+  if (tab === 'appointments') return <AppointmentsScreen />;
   return (
     <div className="min-h-screen bg-background-default text-text-primary">
       <main className="ds-container flex flex-col gap-2xl py-2xl">
@@ -23,14 +25,14 @@ export function App() {
             <h1 className="type-display">{tab === 'tokens' ? 'Design Tokens' : 'Components'}</h1>
           </div>
           <nav className="flex flex-wrap gap-xs" aria-label="Preview">
-            {(['components', 'tokens', 'example'] as const).map((t) => (
+            {(['components', 'tokens', 'example', 'appointments'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
                 aria-current={tab === t ? 'page' : undefined}
                 className={`rounded-full px-sm py-xs type-body-semibold-m ${tab === t ? 'bg-element-button text-text-on-color' : 'bg-background-surface text-text-primary'}`}
               >
-                {t === 'tokens' ? 'Tokens' : t === 'example' ? 'Example screen' : 'Components'}
+                {t === 'tokens' ? 'Tokens' : t === 'example' ? 'Example screen' : t === 'appointments' ? 'Appointments' : 'Components'}
               </button>
             ))}
             <button onClick={() => setDark(!dark)} className="rounded-full bg-background-surface px-sm py-xs type-body-semibold-m">

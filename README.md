@@ -12,7 +12,7 @@ Agentic design system for healthcare products. Design tokens and React component
 | B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ✅ |
 | C | Complex components: Table, SideNav, Card, StatCard, AppointmentCard, Badge | ✅ |
 | D | Agent layer: `AGENTS.md`, `CLAUDE.md`, `docs/components/`, `figma-map.json`, `AppShell`, `IconButton` | ✅ |
-| E | Validation: build a dashboard screen from a prompt | ⏳ |
+| E | Validation: an AI agent built the Appointments screen from a prompt using only `AGENTS.md` (`src/screens/AppointmentsScreen.tsx`) | ✅ |
 
 ## For AI agents
 

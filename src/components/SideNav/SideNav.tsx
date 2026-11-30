@@ -32,7 +32,7 @@ export interface SideNavProps {
 export function SideNav({ items, activeId, user, footer, onNavigate, className }: SideNavProps) {
   return (
     <aside className={cn('flex h-full w-[303px] shrink-0 flex-col justify-between gap-lg bg-background-surface p-md', className)}>
-      <div className="flex flex-col gap-[28px]">
+      <div className="flex flex-col gap-md">
         <Logo size={48} />
         {user && (
           <div className="flex items-center gap-3">
@@ -54,7 +54,7 @@ export function SideNav({ items, activeId, user, footer, onNavigate, className }
                     aria-current={active ? 'page' : undefined}
                     onClick={onNavigate ? (e) => onNavigate(item, e) : undefined}
                     className={cn(
-                      'flex items-center gap-xs rounded-[16px] p-xs type-heading-semibold-s transition-colors',
+                      'flex items-center gap-xs rounded-md p-xs type-heading-semibold-s transition-colors',
                       active
                         ? 'border-r-8 border-solid border-nav-active-text bg-nav-active text-nav-active-text'
                         : 'text-text-primary hover:bg-option-default',

@@ -106,7 +106,7 @@ Full props and examples: `docs/components/<Name>.md`. Live preview: `npm run dev
 and use the mapped component with the listed prop mapping. Never re-create a mapped component from Figma's generated code.
 
 **Icons available** (`<Icon name=…>`): add, arrow-down, arrow-left, arrow-right, arrow-up, calendar,
-check, check-filled, close, ellipsis, error, faq, home, menu, more, notify, payment, person, phone,
+checkbox (empty box), checkbox-checked, close, ellipsis, error, faq, home, menu, more, notify, payment, person, phone,
 pill, report, schedule, search, settings, time, trash, warning.
 
 ---
@@ -162,7 +162,9 @@ Inside cards `gap-sm`; between cards `gap-md`; between page sections `gap-lg`.
 ## 7. Not in the system yet (don't invent — compose and report)
 
 Secondary / ghost / danger button variants, Checkbox, Radio, Toggle, Textarea, Date picker, Modal/Dialog,
-Tabs, Toast, Tooltip, Pagination, Charts, Carousel.
+Tabs, Filter chips, Toast, Tooltip, Pagination, Charts, Carousel, page subtitle slot in `AppShell`,
+two-line table cells (compose them in `render`).
+A plain tick/check-mark icon does not exist — `checkbox` is an empty box.
 If a screen needs one: build the smallest version from tokens + existing components,
 put it in the screen file (not in `src/components`), and list it under "Missing from design system" in your answer.
 

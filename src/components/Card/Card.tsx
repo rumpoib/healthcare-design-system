@@ -51,7 +51,7 @@ export function StatCard({ title, value, change, trend = 'positive', description
   return (
     <Card className={className}>
       <h2 className="type-heading-semibold-s">{title}</h2>
-      <div className="flex flex-wrap items-center gap-[18px]">
+      <div className="flex flex-wrap items-center gap-sm">
         <span className="type-heading-semibold-l">{value}</span>
         {change && (
           <span className={cn('inline-flex items-center type-body-regular-s', trend === 'positive' ? 'text-state-success' : 'text-state-error')}>
@@ -102,7 +102,7 @@ export function AppointmentCard({ patientName, type, time, price, onCall, onMore
         )}
       </div>
       <div className="flex items-end justify-between gap-sm">
-        <div className="flex items-center gap-[34px] type-body-regular-s">
+        <div className="flex items-center gap-lg type-body-regular-s">
           <span className="inline-flex items-center gap-xs">
             <Icon name="time" size={32} className="text-element-button" />
             {time}

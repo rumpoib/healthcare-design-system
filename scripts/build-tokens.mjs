@@ -82,7 +82,7 @@ for (const { path } of walk(tokens.primitive.color)) {
   if (path[0] === 'shadow') continue;
   const name = kebab(path);
   if (semanticNames.has(name)) {
-    console.warn(`  ⚠ primitive "${name}" has the same class name as a semantic color — only the semantic one is exposed.`);
+    if (path[0] !== 'state') console.warn(`  ⚠ primitive "${name}" has the same class name as a semantic color — only the semantic one is exposed.`);
     continue;
   }
   t(`color-${name}`, `var(${v(['primitive', 'color', ...path])})`);
