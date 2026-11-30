@@ -11,8 +11,13 @@ Agentic design system for healthcare products. Design tokens and React component
 | A | Design tokens (colors, typography, spacing, radius, shadows, grid) | ✅ |
 | B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ✅ |
 | C | Complex components: Table, SideNav, Card, StatCard, AppointmentCard, Badge | ✅ |
-| D | Agent layer: `AGENTS.md`, component docs, Figma Code Connect | ⏳ |
+| D | Agent layer: `AGENTS.md`, `CLAUDE.md`, `docs/components/`, `figma-map.json`, `AppShell`, `IconButton` | ✅ |
 | E | Validation: build a dashboard screen from a prompt | ⏳ |
+
+## For AI agents
+
+Start with **[AGENTS.md](./AGENTS.md)** (rules, catalog, tokens, pitfalls, checklist).
+Component docs: [`docs/components/`](./docs/components/README.md). Figma → code map: [`figma-map.json`](./figma-map.json).
 
 ## Structure
 

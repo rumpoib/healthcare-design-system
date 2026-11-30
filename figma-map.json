@@ -1,0 +1,165 @@
+{
+  "$description": "Figma component -> code component map. Replacement for Figma Code Connect (needs an Organization/Enterprise plan). When an agent reads a Figma node (get_design_context / get_metadata), look up the node id (or its main component id) here and use the mapped React component instead of generating new markup.",
+  "figmaFile": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System",
+  "components": [
+    {
+      "figmaNodeId": "403:731",
+      "figmaName": "Buttons / buttons",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=403-731",
+      "component": "Button",
+      "import": "import { Button } from './src';",
+      "source": "src/components/Button/Button.tsx",
+      "propMapping": {
+        "size: LG/MD/SM": "size=\"lg\"|\"md\"|\"sm\"",
+        "has icon + Instance": "icon=\"<IconName>\"",
+        "label": "children",
+        "state": "automatic (hover/active/focus/disabled)"
+      }
+    },
+    {
+      "figmaNodeId": "355:738",
+      "figmaName": "Fields / input",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=355-738",
+      "component": "Input",
+      "import": "import { Input } from './src';",
+      "source": "src/components/Input/Input.tsx",
+      "propMapping": {
+        "label": "label",
+        "help": "help",
+        "state=error": "error=\"<message>\"",
+        "state=disabled": "disabled",
+        "Instance (icon)": "icon",
+        "size LG/MD/SM": "width comes from layout"
+      }
+    },
+    {
+      "figmaNodeId": "327:267",
+      "figmaName": "Fields / search",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=327-267",
+      "component": "Search",
+      "import": "import { Search } from './src';",
+      "source": "src/components/Search/Search.tsx",
+      "propMapping": {
+        "Text": "placeholder",
+        "search LG/MD/SM": "width comes from layout"
+      }
+    },
+    {
+      "figmaNodeId": "420:1845",
+      "figmaName": "Fields / interactive-selection (options) + Fields / input (trigger)",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=420-1845",
+      "component": "Select",
+      "import": "import { Select } from './src';",
+      "source": "src/components/Select/Select.tsx",
+      "propMapping": {
+        "value": "options[].label",
+        "state=active": "selected option",
+        "state=hover": "keyboard/mouse highlight"
+      }
+    },
+    {
+      "figmaNodeId": "201:875",
+      "figmaName": "Icons page",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=201-875",
+      "component": "Icon",
+      "import": "import { Icon } from './src';",
+      "source": "src/components/Icon/Icon.tsx",
+      "propMapping": {
+        "variant 16x16/24x24/32x32": "size={16|24|32}",
+        "component set name": "name (e.g. down_arrow -> arrow-down, calendar(schedule) -> schedule, caution(warning) -> warning, caution(error) -> error, dollar -> payment)"
+      }
+    },
+    {
+      "figmaNodeId": "546:8044",
+      "figmaName": "Navigation / avatar",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=546-8044",
+      "component": "Avatar",
+      "import": "import { Avatar } from './src';",
+      "source": "src/components/Avatar/Avatar.tsx",
+      "propMapping": {
+        "size=no-64x64": "no src",
+        "size=has-64x64": "src=\"<photo>\""
+      }
+    },
+    {
+      "figmaNodeId": "546:8052",
+      "figmaName": "Navigation / logo-text",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=546-8052",
+      "component": "Logo",
+      "import": "import { Logo } from './src';",
+      "source": "src/components/Logo/Logo.tsx",
+      "propMapping": {
+        "logo-text 24/32/40/48": "size",
+        "Text": "showText"
+      }
+    },
+    {
+      "figmaNodeId": "227:2256",
+      "figmaName": "Navigation / menu-nav",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=227-2256",
+      "component": "SideNav",
+      "import": "import { SideNav } from './src';",
+      "source": "src/components/SideNav/SideNav.tsx",
+      "propMapping": {
+        "menu items (home, appointments, patients, payments, medications, reports)": "items[]",
+        "active/inactive": "activeId"
+      }
+    },
+    {
+      "figmaNodeId": "616:5420",
+      "figmaName": "Cards / Component 1",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=616-5420",
+      "component": "Badge",
+      "import": "import { Badge } from './src';",
+      "source": "src/components/Badge/Badge.tsx",
+      "propMapping": {
+        "status=wait": "tone=\"warning\"",
+        "status=conf": "tone=\"success\"",
+        "status=canc": "tone=\"error\""
+      }
+    },
+    {
+      "figmaNodeId": "378:15814",
+      "figmaName": "Tables / Column + Header + Cell",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=378-15814",
+      "component": "Table",
+      "import": "import { Table } from './src';",
+      "source": "src/components/Table/Table.tsx",
+      "propMapping": {
+        "Header has icon": "sortable",
+        "Cell body": "default cell",
+        "Cell cell2 (status)": "render: (r) => <Badge/>"
+      }
+    },
+    {
+      "figmaNodeId": "255:595",
+      "figmaName": "Cards / cards-dashboard",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=255-595",
+      "component": "StatCard",
+      "import": "import { StatCard } from './src';",
+      "source": "src/components/Card/Card.tsx",
+      "propMapping": {
+        "Property 1=increase": "trend=\"positive\"",
+        "Property 1=t": "trend=\"negative\""
+      }
+    },
+    {
+      "figmaNodeId": "245:8225",
+      "figmaName": "Cards / patients",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=245-8225",
+      "component": "AppointmentCard",
+      "import": "import { AppointmentCard } from './src';",
+      "source": "src/components/Card/Card.tsx",
+      "propMapping": {}
+    },
+    {
+      "figmaNodeId": "227:2216",
+      "figmaName": "UI Kit / Desktop Dashboard (page layout)",
+      "figmaUrl": "https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=227-2216",
+      "component": "AppShell",
+      "import": "import { AppShell } from './src';",
+      "source": "src/components/AppShell/AppShell.tsx",
+      "propMapping": {}
+    }
+  ]
+}

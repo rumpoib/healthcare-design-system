@@ -17,3 +17,5 @@ export {
   type StatCardProps,
   type AppointmentCardProps,
 } from './components/Card/Card';
+export { IconButton, type IconButtonProps } from './components/IconButton/IconButton';
+export { AppShell, type AppShellProps } from './components/AppShell/AppShell';
