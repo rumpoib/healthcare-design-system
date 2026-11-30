@@ -9,7 +9,7 @@ Agentic design system for healthcare products. Design tokens and React component
 | Stage | What | Status |
 |---|---|---|
 | A | Design tokens (colors, typography, spacing, radius, shadows, grid) | ✅ |
-| B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ⏳ |
+| B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ✅ |
 | C | Complex components: Table, Navigation, Cards | ⏳ |
 | D | Agent layer: `AGENTS.md`, component docs, Figma Code Connect | ⏳ |
 | E | Validation: build a dashboard screen from a prompt | ⏳ |
@@ -39,6 +39,30 @@ Every semantic color pair is checked against **WCAG 2.2 AA** in light and dark t
 ```bash
 npm run check:contrast
 ```
+
+## Components
+
+```tsx
+import { Button, Input, Select, Search, Icon, Avatar, Logo } from './src';
+
+<Button size="md" icon="add">Нов преглед</Button>
+<Input label="Име на пациента" placeholder="Иван Петров" error="Задължително поле" />
+<Select label="Специалност" options={[{ value: 'cardio', label: 'Кардиология' }]} value={v} onChange={setV} />
+<Search aria-label="Търсене на пациенти" placeholder="Търсене" />
+<Icon name="calendar" size={24} />
+<Avatar name="Д-р Мария Иванова" src="/photo.jpg" />
+<Logo size={32} />
+```
+
+| Component | Figma source | Notes |
+|---|---|---|
+| `Icon` | Icons page (24×24) | 26 icons, color = `currentColor`, sizes 16/24/32 |
+| `Button` | Buttons / buttons | sizes `lg` `md` `sm`; hover/pressed/focus/disabled automatic |
+| `Input` | Fields / input | label, help, error, optional trailing icon; fluid width |
+| `Search` | Fields / search | pill field with search icon; needs `aria-label` |
+| `Select` | Fields / input + interactive-selection | keyboard accessible listbox (↑ ↓ Enter Esc Home End) |
+| `Avatar` | Navigation / avatar | photo or account icon; 32/40/48/64 |
+| `Logo` | Navigation / logo-text | sizes 24/32/40/48, optional word mark |
 
 ## Using tokens
 

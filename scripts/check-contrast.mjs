@@ -25,6 +25,15 @@ const PAIRS = [
   ['text.on-color', 'element.hover', TEXT, 'hovered button label'],
   ['text.on-secondary', 'element.secondary', TEXT, 'label on teal fill'],
   ['element.icon', 'element.button', UI, 'icon on primary button'],
+  ['text.on-color', 'action.primary', TEXT, 'Button label'],
+  ['action.primary-hover-text', 'action.primary-hover', TEXT, 'Button label, hover'],
+  ['text.on-color', 'action.primary-pressed', TEXT, 'Button label, pressed'],
+  ['text.on-color', 'action.disabled', TEXT, 'Button label, disabled'],
+  ['text.primary', 'option.default', TEXT, 'Dropdown option'],
+  ['text.primary', 'option.hover', TEXT, 'Dropdown option, hover'],
+  ['text.on-color', 'option.selected', TEXT, 'Dropdown option, selected'],
+  ['text.secondary', 'background.disabled', 0, 'Disabled input text (exempt from WCAG)'],
+  ['text.secondary', 'background.surface', TEXT, 'Placeholder / field label'],
   ['border.strong', 'background.default', UI, 'input border on page'],
   ['border.strong', 'background.surface', UI, 'input border on card'],
   ['border.focus', 'background.default', UI, 'focus ring on page'],
@@ -62,7 +71,7 @@ for (const mode of ['light', 'dark']) {
     const a = resolve(`color.${fg}`, mode);
     const b = resolve(`color.${bg}`, mode);
     const r = ratio(a, b);
-    const ok = r >= min;
+    const ok = r >= min; // min 0 = informational only
     if (!ok) failures++;
     console.log(`  ${ok ? '✓' : '✗'} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg} — ${why}`);
   }

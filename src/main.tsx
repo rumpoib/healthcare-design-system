@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/index.css';
-import { TokensPage } from './preview/TokensPage';
+import { App } from './preview/App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <TokensPage />
+    <App />
   </StrictMode>,
 );

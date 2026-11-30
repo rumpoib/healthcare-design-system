@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import tokens from '../../tokens/tokens.json';
 
 // Visual overview of every token, so designers can compare code with Figma.
@@ -32,26 +32,11 @@ function Swatch({ name, cssVar }: { name: string; cssVar: string }) {
 }
 
 export function TokensPage() {
-  const [dark, setDark] = useState(false);
   const semantic = tokens.color;
   const primitive = tokens.primitive.color;
 
   return (
-    <div data-theme={dark ? 'dark' : 'light'} className="min-h-screen bg-background-default text-text-primary">
-      <main className="ds-container flex flex-col gap-2xl py-2xl">
-        <header className="flex flex-wrap items-end justify-between gap-sm">
-          <div>
-            <p className="type-label-200 text-text-secondary">Healthcare Design System · Етап A</p>
-            <h1 className="type-display">Design Tokens</h1>
-          </div>
-          <button
-            onClick={() => setDark(!dark)}
-            className="rounded-full bg-element-button px-md py-xs type-body-semibold-m text-text-on-color hover:bg-element-hover"
-          >
-            {dark ? '☀️ Light' : '🌙 Dark'}
-          </button>
-        </header>
-
+    <div className="flex flex-col gap-2xl">
         <Section title="Семантични цветове" note="Използвай тези в UI. Сменят се автоматично в Light / Dark.">
           {entries(semantic).map(([group, items]) => (
             <div key={group} className="flex flex-col gap-xs">
@@ -158,7 +143,6 @@ export function TokensPage() {
             ))}
           </div>
         </Section>
-      </main>
     </div>
   );
 }
