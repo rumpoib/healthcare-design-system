@@ -8,6 +8,7 @@
   --ds-primitive-color-primary-500: #003366;
   --ds-primitive-color-primary-600: #001a33;
   --ds-primitive-color-primary-900: #000c1a;
+  --ds-primitive-color-secondary-50: #e6fffa;
   --ds-primitive-color-secondary-100: #b3f2e3;
   --ds-primitive-color-secondary-200: #4dd9b5;
   --ds-primitive-color-secondary-300: #07bbbe;
@@ -76,6 +77,10 @@
   --ds-color-option-default: var(--ds-primitive-color-primary-100);
   --ds-color-option-hover: var(--ds-primitive-color-primary-200);
   --ds-color-option-selected: var(--ds-primitive-color-primary-300);
+  --ds-color-nav-active: var(--ds-primitive-color-secondary-50);
+  --ds-color-nav-active-text: var(--ds-primitive-color-secondary-500);
+  --ds-color-table-header: var(--ds-primitive-color-neutral-300);
+  --ds-color-table-row-hover: var(--ds-primitive-color-primary-100);
   --ds-spacing-xxs: var(--ds-primitive-size-4);
   --ds-spacing-xs: var(--ds-primitive-size-8);
   --ds-spacing-sm: var(--ds-primitive-size-16);
@@ -168,6 +173,10 @@
   --ds-color-option-default: var(--ds-primitive-color-primary-600);
   --ds-color-option-hover: var(--ds-primitive-color-primary-500);
   --ds-color-option-selected: var(--ds-primitive-color-primary-300);
+  --ds-color-nav-active: var(--ds-primitive-color-secondary-600);
+  --ds-color-nav-active-text: var(--ds-primitive-color-secondary-200);
+  --ds-color-table-header: var(--ds-primitive-color-primary-500);
+  --ds-color-table-row-hover: var(--ds-primitive-color-primary-600);
   color-scheme: dark;
 }
 
@@ -232,6 +241,10 @@
   --color-option-default: var(--ds-color-option-default);
   --color-option-hover: var(--ds-color-option-hover);
   --color-option-selected: var(--ds-color-option-selected);
+  --color-nav-active: var(--ds-color-nav-active);
+  --color-nav-active-text: var(--ds-color-nav-active-text);
+  --color-table-header: var(--ds-color-table-header);
+  --color-table-row-hover: var(--ds-color-table-row-hover);
   --color-primary-100: var(--ds-primitive-color-primary-100);
   --color-primary-200: var(--ds-primitive-color-primary-200);
   --color-primary-300: var(--ds-primitive-color-primary-300);
@@ -239,6 +252,7 @@
   --color-primary-500: var(--ds-primitive-color-primary-500);
   --color-primary-600: var(--ds-primitive-color-primary-600);
   --color-primary-900: var(--ds-primitive-color-primary-900);
+  --color-secondary-50: var(--ds-primitive-color-secondary-50);
   --color-secondary-100: var(--ds-primitive-color-secondary-100);
   --color-secondary-200: var(--ds-primitive-color-secondary-200);
   --color-secondary-300: var(--ds-primitive-color-secondary-300);
@@ -251,10 +265,7 @@
   --color-neutral-400: var(--ds-primitive-color-neutral-400);
   --color-neutral-500: var(--ds-primitive-color-neutral-500);
   --color-neutral-600: var(--ds-primitive-color-neutral-600);
-  --color-state-success: var(--ds-primitive-color-state-success);
   --color-state-caution: var(--ds-primitive-color-state-caution);
-  --color-state-error: var(--ds-primitive-color-state-error);
-  --color-state-info: var(--ds-primitive-color-state-info);
   --color-state-success-light: var(--ds-primitive-color-state-success-light);
   --color-state-caution-light: var(--ds-primitive-color-state-caution-light);
   --color-state-error-light: var(--ds-primitive-color-state-error-light);

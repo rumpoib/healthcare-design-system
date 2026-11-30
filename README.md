@@ -10,7 +10,7 @@ Agentic design system for healthcare products. Design tokens and React component
 |---|---|---|
 | A | Design tokens (colors, typography, spacing, radius, shadows, grid) | ✅ |
 | B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ✅ |
-| C | Complex components: Table, Navigation, Cards | ⏳ |
+| C | Complex components: Table, SideNav, Card, StatCard, AppointmentCard, Badge | ✅ |
 | D | Agent layer: `AGENTS.md`, component docs, Figma Code Connect | ⏳ |
 | E | Validation: build a dashboard screen from a prompt | ⏳ |
 
@@ -63,6 +63,12 @@ import { Button, Input, Select, Search, Icon, Avatar, Logo } from './src';
 | `Select` | Fields / input + interactive-selection | keyboard accessible listbox (↑ ↓ Enter Esc Home End) |
 | `Avatar` | Navigation / avatar | photo or account icon; 32/40/48/64 |
 | `Logo` | Navigation / logo-text | sizes 24/32/40/48, optional word mark |
+| `Badge` | Cards / Component 1 | status pill: `success` `warning` `error` `info` |
+| `Table` | Tables / Header + Cell + Column | sortable columns, custom cells, `hideOnMobile`, horizontal scroll |
+| `SideNav` | Navigation / menu-nav | logo, user, items with active state, footer slot |
+| `Card` | Cards | base container with optional title + action |
+| `StatCard` | Cards / cards-dashboard | KPI with trend (color + arrow) |
+| `AppointmentCard` | Cards / patients | upcoming appointment with call / more buttons |
 
 ## Using tokens
 

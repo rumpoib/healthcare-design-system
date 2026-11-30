@@ -75,9 +75,17 @@ t('color-current', 'currentColor');
 // Semantic colors (preferred)
 for (const { path } of walk(tokens.color)) t(`color-${kebab(path)}`, `var(${v(['color', ...path])})`);
 // Primitive colors (escape hatch, e.g. charts/illustrations)
+// A primitive whose class name equals a semantic one (e.g. state-success) is skipped:
+// the semantic token must win, otherwise dark mode breaks for that class.
+const semanticNames = new Set(walk(tokens.color).map(({ path }) => kebab(path)));
 for (const { path } of walk(tokens.primitive.color)) {
   if (path[0] === 'shadow') continue;
-  t(`color-${kebab(path)}`, `var(${v(['primitive', 'color', ...path])})`);
+  const name = kebab(path);
+  if (semanticNames.has(name)) {
+    console.warn(`  ⚠ primitive "${name}" has the same class name as a semantic color — only the semantic one is exposed.`);
+    continue;
+  }
+  t(`color-${name}`, `var(${v(['primitive', 'color', ...path])})`);
 }
 // Spacing: named steps -> p-md, gap-sm, m-xs ... (numeric p-4 etc. still work on a 4px grid)
 t('spacing', '4px');

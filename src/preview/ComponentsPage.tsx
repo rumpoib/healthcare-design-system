@@ -1,5 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Avatar, Button, Icon, iconNames, Input, Logo, Search, Select } from '../index';
+import {
+  AppointmentCard, Avatar, Badge, Button, Card, Icon, iconNames, Input, Logo, Search, Select, SideNav, StatCard, Table,
+  type BadgeTone, type SideNavItem,
+} from '../index';
 
 // Visual overview of every component and state, to compare with Figma.
 
@@ -27,7 +30,27 @@ const specialties = [
   { value: 'ortho', label: 'Orthopedics', disabled: true },
 ];
 
+type Txn = { id: string; date: string; name: string; amount: number; status: 'Waiting' | 'Confirmed' | 'Cancelled' };
+const txns: Txn[] = [
+  { id: 'TXN-01245', date: '12/2/2026', name: 'Ellie Jenkins', amount: 450, status: 'Waiting' },
+  { id: 'TXN-01244', date: '12/2/2026', name: 'Vick Davis', amount: 543, status: 'Confirmed' },
+  { id: 'TXN-01243', date: '12/2/2026', name: 'Rosa Zaragoza', amount: 325, status: 'Cancelled' },
+  { id: 'TXN-01242', date: '12/2/2026', name: 'Paul Tom', amount: 450, status: 'Confirmed' },
+  { id: 'TXN-01241', date: '11/2/2026', name: 'Daniel Tallessie', amount: 240, status: 'Cancelled' },
+];
+const statusTone: Record<Txn['status'], BadgeTone> = { Waiting: 'warning', Confirmed: 'success', Cancelled: 'error' };
+
+const navItems: SideNavItem[] = [
+  { id: 'home', label: 'Home', icon: 'home', href: '#home' },
+  { id: 'appointments', label: 'Appointments', icon: 'schedule', href: '#appointments' },
+  { id: 'patients', label: 'Patients', icon: 'person', href: '#patients' },
+  { id: 'balance', label: 'Balance', icon: 'payment', href: '#balance' },
+  { id: 'medications', label: 'Medications', icon: 'pill', href: '#medications' },
+  { id: 'reports', label: 'Reports', icon: 'report', href: '#reports' },
+];
+
 export function ComponentsPage() {
+  const [nav, setNav] = useState('home');
   const [spec, setSpec] = useState('derma');
   return (
     <div className="flex flex-col gap-2xl">
@@ -91,6 +114,53 @@ export function ComponentsPage() {
         <div className="flex items-center gap-md">
           {([32, 40, 48, 64] as const).map((s) => <Avatar key={s} name="Dr. Maria Ivanova" size={s} />)}
           <Label>no photo · 32 / 40 / 48 / 64 · with photo: src=&quot;…&quot;</Label>
+        </div>
+      </Section>
+
+      <Section title="Badge" figma="Cards / Component 1 (status = wait / conf / canc)">
+        <div className="flex flex-wrap items-center gap-sm">
+          <Badge tone="warning">Waiting</Badge>
+          <Badge tone="success">Confirmed</Badge>
+          <Badge tone="error">Cancelled</Badge>
+          <Badge tone="info">Info</Badge>
+        </div>
+      </Section>
+
+      <Section title="Table" figma="Tables / Header + Cell + Column (Dashboard › Balance)">
+        <Table<Txn>
+          caption="Transaction List"
+          showCaption
+          rows={txns}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: 'id', header: 'Transaction ID', sortable: true },
+            { key: 'date', header: 'Date', sortable: true, hideOnMobile: true },
+            { key: 'name', header: 'Name', sortable: true },
+            { key: 'amount', header: 'Amount', sortable: true, align: 'right', render: (r) => `€ ${r.amount}` },
+            { key: 'status', header: 'Status', render: (r) => <Badge tone={statusTone[r.status]}>{r.status}</Badge> },
+          ]}
+        />
+      </Section>
+
+      <Section title="Cards" figma="Cards / cards-dashboard · patients">
+        <div className="grid grid-cols-1 gap-md tablet:grid-cols-2 desktop:grid-cols-4">
+          <StatCard title="Total patients" value="10,421" change="+15.2%" trend="positive" description="Data obtained for the last 7 days" />
+          <StatCard title="Discharges" value="1,100" change="+12.3%" trend="negative" description="Data obtained for the last 7 days" />
+          <Card title="Upcoming Appointments" className="desktop:col-span-2">
+            <AppointmentCard patientName="Joyce Doe" type="Consultation" time="11:00 AM" price="€ 40" onCall={() => {}} onMore={() => {}} />
+          </Card>
+        </div>
+      </Section>
+
+      <Section title="SideNav" figma="Navigation / menu-nav">
+        <div className="h-[720px] overflow-hidden rounded-md">
+          <SideNav
+            items={navItems}
+            activeId={nav}
+            onNavigate={(item, e) => { e.preventDefault(); setNav(item.id); }}
+            user={{ name: 'Dr. Paolo Rodon', role: 'Nephrologist' }}
+            footer={<p className="type-heading-semibold-xs">Dr. Paolo Rodon’s Dashboard</p>}
+          />
         </div>
       </Section>
 

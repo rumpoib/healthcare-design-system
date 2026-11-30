@@ -6,3 +6,14 @@ export { Search, type SearchProps } from './components/Search/Search';
 export { Select, type SelectProps, type SelectOption } from './components/Select/Select';
 export { Avatar, type AvatarProps, type AvatarSize } from './components/Avatar/Avatar';
 export { Logo, type LogoProps, type LogoSize } from './components/Logo/Logo';
+export { Badge, type BadgeProps, type BadgeTone } from './components/Badge/Badge';
+export { Table, type TableProps, type TableColumn } from './components/Table/Table';
+export { SideNav, type SideNavProps, type SideNavItem } from './components/SideNav/SideNav';
+export {
+  Card,
+  StatCard,
+  AppointmentCard,
+  type CardProps,
+  type StatCardProps,
+  type AppointmentCardProps,
+} from './components/Card/Card';
