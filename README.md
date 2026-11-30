@@ -45,12 +45,12 @@ npm run check:contrast
 ```tsx
 import { Button, Input, Select, Search, Icon, Avatar, Logo } from './src';
 
-<Button size="md" icon="add">Нов преглед</Button>
-<Input label="Име на пациента" placeholder="Иван Петров" error="Задължително поле" />
-<Select label="Специалност" options={[{ value: 'cardio', label: 'Кардиология' }]} value={v} onChange={setV} />
-<Search aria-label="Търсене на пациенти" placeholder="Търсене" />
+<Button size="md" icon="add">New appointment</Button>
+<Input label="Patient name" placeholder="John Smith" error="This field is required" />
+<Select label="Specialty" options={[{ value: 'cardio', label: 'Cardiology' }]} value={v} onChange={setV} />
+<Search aria-label="Search patients" placeholder="Search" />
 <Icon name="calendar" size={24} />
-<Avatar name="Д-р Мария Иванова" src="/photo.jpg" />
+<Avatar name="Dr. Maria Ivanova" src="/photo.jpg" />
 <Logo size={32} />
 ```
 

@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 import { Icon } from '../Icon/Icon';
 
 export interface SearchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
-  /** Accessible name, e.g. "Търсене на пациенти". Required because there is no visible label. */
+  /** Accessible name, e.g. "Search patients". Required because there is no visible label. */
   'aria-label': string;
 }
 

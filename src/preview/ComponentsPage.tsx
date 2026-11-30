@@ -20,11 +20,11 @@ const Label = ({ children }: { children: ReactNode }) => (
 );
 
 const specialties = [
-  { value: 'cardio', label: 'Кардиология' },
-  { value: 'derma', label: 'Дерматология' },
-  { value: 'neuro', label: 'Неврология' },
-  { value: 'pedia', label: 'Педиатрия' },
-  { value: 'ortho', label: 'Ортопедия', disabled: true },
+  { value: 'cardio', label: 'Cardiology' },
+  { value: 'derma', label: 'Dermatology' },
+  { value: 'neuro', label: 'Neurology' },
+  { value: 'pedia', label: 'Pediatrics' },
+  { value: 'ortho', label: 'Orthopedics', disabled: true },
 ];
 
 export function ComponentsPage() {
@@ -43,7 +43,7 @@ export function ComponentsPage() {
         <div className="flex items-end gap-sm">
           <Icon name="home" size={16} /> <Icon name="home" size={24} /> <Icon name="home" size={32} />
           <Icon name="error" className="text-state-error" /> <Icon name="check-filled" className="text-state-success" />
-          <Label>16 / 24 / 32 · цвят чрез text-*</Label>
+          <Label>16 / 24 / 32 · color via text-*</Label>
         </div>
       </Section>
 
@@ -57,7 +57,7 @@ export function ComponentsPage() {
               <Button size={s} icon="add" data-preview="pressed">Pressed</Button>
               <Button size={s} icon="add" data-preview="focus">Focus</Button>
               <Button size={s} icon="add" disabled>Disabled</Button>
-              <Button size={s} icon="add" aria-label="Добави" />
+              <Button size={s} icon="add" aria-label="Add" />
             </div>
           ))}
         </div>
@@ -65,32 +65,32 @@ export function ComponentsPage() {
 
       <Section title="Input" figma="Fields / input">
         <div className="grid grid-cols-1 gap-md tablet:grid-cols-2 desktop:grid-cols-4">
-          <Input label="Име на пациента" placeholder="Иван Петров" />
-          <Input label="Дата на раждане" placeholder="дд.мм.гггг" icon="calendar" help="Формат: ден.месец.година" />
-          <Input label="ЕГН" defaultValue="12345" error="ЕГН трябва да е 10 цифри" />
-          <Input label="Пациентски номер" defaultValue="P-00421" disabled />
+          <Input label="Patient name" placeholder="John Smith" />
+          <Input label="Date of birth" placeholder="dd.mm.yyyy" icon="calendar" help="Format: day.month.year" />
+          <Input label="National ID" defaultValue="12345" error="National ID must be 10 digits" />
+          <Input label="Patient number" defaultValue="P-00421" disabled />
         </div>
       </Section>
 
       <Section title="Search" figma="Fields / search">
         <div className="w-full tablet:w-1/2 desktop:w-1/3">
-          <Search aria-label="Търсене на пациенти" placeholder="Търсене на пациенти" />
+          <Search aria-label="Search patients" placeholder="Search patients" />
         </div>
       </Section>
 
-      <Section title="Select" figma="Fields / input (поле) + interactive-selection (опции)">
+      <Section title="Select" figma="Fields / input (field) + interactive-selection (options)">
         <div className="grid grid-cols-1 gap-md tablet:grid-cols-2 desktop:grid-cols-4">
-          <Select label="Специалност" options={specialties} value={spec} onChange={setSpec} />
-          <Select label="Лекар" options={specialties} placeholder="Изберете лекар" help="Само свободни лекари" />
-          <Select label="Кабинет" options={specialties} error="Задължително поле" />
-          <Select label="Смяна" options={specialties} disabled />
+          <Select label="Specialty" options={specialties} value={spec} onChange={setSpec} />
+          <Select label="Doctor" options={specialties} placeholder="Select a doctor" help="Available doctors only" />
+          <Select label="Room" options={specialties} error="This field is required" />
+          <Select label="Shift" options={specialties} disabled />
         </div>
       </Section>
 
       <Section title="Avatar" figma="Navigation / avatar">
         <div className="flex items-center gap-md">
-          {([32, 40, 48, 64] as const).map((s) => <Avatar key={s} name="Д-р Мария Иванова" size={s} />)}
-          <Label>без снимка · 32 / 40 / 48 / 64 · със снимка: src=&quot;…&quot;</Label>
+          {([32, 40, 48, 64] as const).map((s) => <Avatar key={s} name="Dr. Maria Ivanova" size={s} />)}
+          <Label>no photo · 32 / 40 / 48 / 64 · with photo: src=&quot;…&quot;</Label>
         </div>
       </Section>
 

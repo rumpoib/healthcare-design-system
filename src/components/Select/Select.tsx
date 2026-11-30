@@ -35,7 +35,7 @@ export function Select({
   options,
   value,
   onChange,
-  placeholder = 'Изберете…',
+  placeholder = 'Select…',
   help,
   error,
   disabled,

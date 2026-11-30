@@ -37,7 +37,7 @@ export function TokensPage() {
 
   return (
     <div className="flex flex-col gap-2xl">
-        <Section title="Семантични цветове" note="Използвай тези в UI. Сменят се автоматично в Light / Dark.">
+        <Section title="Semantic colors" note="Use these in UI. They switch automatically between Light / Dark.">
           {entries(semantic).map(([group, items]) => (
             <div key={group} className="flex flex-col gap-xs">
               <h3 className="type-heading-semibold-xs capitalize">{group}</h3>
@@ -50,7 +50,7 @@ export function TokensPage() {
           ))}
         </Section>
 
-        <Section title="Примитивни цветове" note="Палитра. Не се ползва директно в UI.">
+        <Section title="Primitive colors" note="Raw palette. Do not use directly in UI.">
           {entries(primitive)
             .filter(([g]) => g !== 'shadow')
             .map(([group, items]) => (
@@ -68,7 +68,7 @@ export function TokensPage() {
             ))}
         </Section>
 
-        <Section title="Типография" note="Клас: type-<име>">
+        <Section title="Typography" note="Class: type-<name>">
           <div className="flex flex-col gap-sm">
             {entries(tokens.typography).map(([name, t]) => {
               const v = t.$value as { fontSize: string; lineHeight: string; fontWeight: number };
@@ -77,7 +77,7 @@ export function TokensPage() {
                   <span className="type-caption-s text-text-secondary">
                     type-{name} · {v.fontSize}/{v.lineHeight} · {v.fontWeight}
                   </span>
-                  <span className={`type-${name} truncate`}>Пациентски досиета</span>
+                  <span className={`type-${name} truncate`}>Patient records</span>
                 </div>
               );
             })}
@@ -111,7 +111,7 @@ export function TokensPage() {
           </div>
         </Section>
 
-        <Section title="Сенки (Elevation)" note="shadow-sm / shadow-md / shadow-lg">
+        <Section title="Shadows (Elevation)" note="shadow-sm / shadow-md / shadow-lg">
           <div className="flex flex-wrap gap-xl p-sm">
             {(['sm', 'md', 'lg'] as const).map((s) => (
               <div
@@ -136,7 +136,7 @@ export function TokensPage() {
           </div>
         </Section>
 
-        <Section title="Grid" note="ds-container + ds-grid · Mobile 4 / Tablet 8 / Desktop 12 колони">
+        <Section title="Grid" note="ds-container + ds-grid · Mobile 4 / Tablet 8 / Desktop 12 columns">
           <div className="ds-grid">
             {Array.from({ length: 12 }).map((_, i) => (
               <div key={i} className="h-20 rounded-xs bg-primary-200/50 [&:nth-child(n+5)]:hidden tablet:[&:nth-child(n+5)]:block tablet:[&:nth-child(n+9)]:hidden desktop:[&:nth-child(n+9)]:block" />
