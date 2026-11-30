@@ -1,0 +1,47 @@
+# Healthcare Design System
+
+Agentic design system for healthcare products. Design tokens and React components are generated from the Figma file **"Rumen's Design System"** and documented so that AI agents can build interfaces from prompts.
+
+**Stack:** React 19 · Tailwind CSS 4 · TypeScript · Vite
+
+## Status
+
+| Stage | What | Status |
+|---|---|---|
+| A | Design tokens (colors, typography, spacing, radius, shadows, grid) | ✅ |
+| B | Core components: Icon, Button, Input, Search, Select, Avatar, Logo | ⏳ |
+| C | Complex components: Table, Navigation, Cards | ⏳ |
+| D | Agent layer: `AGENTS.md`, component docs, Figma Code Connect | ⏳ |
+| E | Validation: build a dashboard screen from a prompt | ⏳ |
+
+## Structure
+
+```
+tokens/tokens.json          ← source of truth (W3C Design Tokens format, from Figma)
+scripts/build-tokens.mjs    ← converts tokens.json → src/styles/tokens.css
+src/styles/tokens.css       ← generated CSS variables + Tailwind theme (do not edit)
+src/styles/index.css        ← entry stylesheet (import once in your app)
+src/preview/                ← visual preview of tokens and components
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Using tokens
+
+Only design-system values exist — Tailwind's default palette is removed.
+
+| Need | Class examples |
+|---|---|
+| Color | `bg-background-default`, `bg-background-surface`, `text-text-primary`, `border-border-focus`, `bg-element-button` |
+| Typography | `type-heading-semibold-m`, `type-body-regular-s`, `type-caption-s`, `type-display` (responsive) |
+| Spacing | `p-md`, `gap-sm`, `mt-2xl` (xxs 4 · xs 8 · sm 16 · md 24 · lg 32 · xl 40 · 2xl 48) |
+| Radius | `rounded-sm`, `rounded-md`, `rounded-full` |
+| Shadow | `shadow-sm`, `shadow-md`, `shadow-lg` |
+| Stroke | `border-w-sm`, `border-w-md` |
+| Layout | `ds-container`, `ds-grid` (4 / 8 / 12 columns), breakpoints `tablet:` (768px) and `desktop:` (1280px) |
+| Dark theme | add `data-theme="dark"` to `<html>` or any container |

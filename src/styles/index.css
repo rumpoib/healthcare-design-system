@@ -1,0 +1,16 @@
+/* Entry stylesheet. Import this once in your app. */
+@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import './tokens.css';
+
+@layer base {
+  body {
+    @apply bg-background-default text-text-primary type-body-regular-s antialiased;
+  }
+  :focus-visible {
+    outline: var(--ds-stroke-width-md) solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+}
