@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Button, Card, Checkbox, IconButton, Input, Modal, Search, Select, Table, Textarea } from '../index';
 import { DocPortalShell } from './DocPortalShell';
+import { PatientDetailsModal, PatientNameButton } from './PatientDetails';
 import { patients as initialPatients, type Gender, type Patient } from './data';
 
 // Patients + "Register a Patient" form. Figma: Desktop Dashboard › patients, fill up the form,
@@ -28,6 +29,7 @@ export function PatientsScreen() {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [details, setDetails] = useState<string | null>(null);
 
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -65,16 +67,17 @@ export function PatientsScreen() {
           rowKey={(r) => r.id}
           emptyText="No patients match your search."
           columns={[
-            { key: 'name', header: 'Name', sortable: true },
+            { key: 'name', header: 'Name', sortable: true, render: (r) => <PatientNameButton name={r.name} onOpen={setDetails} /> },
             { key: 'gender', header: 'Gender', hideOnMobile: true },
             { key: 'age', header: 'Age', sortable: true, align: 'right' },
             { key: 'admitted', header: 'Date of Admit', hideOnMobile: true },
             { key: 'reason', header: 'Reason', hideOnMobile: true },
-            { key: 'id', header: 'Actions', render: (r) => <IconButton icon="more" label={`Actions for ${r.name}`} /> },
+            { key: 'id', header: 'Actions', render: (r) => <IconButton icon="more" label={`Details for ${r.name}`} onClick={() => setDetails(r.name)} /> },
           ]}
         />
       </Card>
       <p className="sr-only" role="status">{announcement}</p>
+      <PatientDetailsModal name={details} extra={list} onClose={() => setDetails(null)} />
       <RegisterPatientModal open={open} onClose={() => setOpen(false)} onComplete={register} />
     </DocPortalShell>
   );

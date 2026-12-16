@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Badge, Card, IconButton, Search, StatCard, Table, type BadgeTone } from '../index';
 import { DocPortalShell } from './DocPortalShell';
+import { PatientDetailsModal, PatientNameButton } from './PatientDetails';
 import { transactions, type Transaction, type TxnStatus } from './data';
 
 // My Balance. Figma: Desktop Dashboard › balance.
@@ -9,6 +10,7 @@ const tone: Record<TxnStatus, BadgeTone> = { Waiting: 'warning', Confirmed: 'suc
 
 export function BalanceScreen() {
   const [q, setQ] = useState('');
+  const [details, setDetails] = useState<string | null>(null);
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
     return s ? transactions.filter((t) => t.name.toLowerCase().includes(s) || t.id.toLowerCase().includes(s)) : transactions;
@@ -33,13 +35,14 @@ export function BalanceScreen() {
           columns={[
             { key: 'id', header: 'Transaction ID', sortable: true },
             { key: 'date', header: 'Date', hideOnMobile: true },
-            { key: 'name', header: 'Name', sortable: true },
+            { key: 'name', header: 'Name', sortable: true, render: (r) => <PatientNameButton name={r.name} onOpen={setDetails} /> },
             { key: 'amount', header: 'Amount', sortable: true, align: 'right', render: (r) => `€ ${r.amount}` },
             { key: 'status', header: 'Status', render: (r) => <Badge tone={tone[r.status]}>{r.status}</Badge> },
-            { key: 'id', header: 'Actions', hideOnMobile: true, render: (r) => <IconButton icon="more" label={`Actions for ${r.id}`} /> },
+            { key: 'id', header: 'Actions', hideOnMobile: true, render: (r) => <IconButton icon="more" label={`Details for ${r.name}`} onClick={() => setDetails(r.name)} /> },
           ]}
         />
       </Card>
+      <PatientDetailsModal name={details} onClose={() => setDetails(null)} />
     </DocPortalShell>
   );
 }
