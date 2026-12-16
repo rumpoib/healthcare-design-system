@@ -64,7 +64,7 @@ export function App() {
   return (
     <>
       {inApp ? (
-        <div className="bg-background-default pb-[96px]">{screens[route]()}</div>
+        <div className="[&_main]:pb-[96px]">{screens[route]()}</div>
       ) : (
         <div className="min-h-screen bg-background-default pb-[96px] text-text-primary">
           <main className="ds-container flex flex-col gap-2xl py-2xl">

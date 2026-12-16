@@ -152,46 +152,12 @@ export function AppointmentsScreen() {
         </div>
       </section>
 
-      {/* List + upcoming */}
-      <div className="grid grid-cols-1 gap-md desktop:grid-cols-3">
-        <Card
-          title="Appointment list"
-          className="min-w-0 desktop:col-span-2"
-          action={<Button size="lg" icon="add" className="w-full tablet:w-auto" onClick={() => setBookingOpen(true)}>Book appointment</Button>}
-        >
-          <div className="flex flex-col gap-sm tablet:flex-row tablet:items-end">
-            <Search
-              aria-label="Search appointments by patient name"
-              placeholder="Search by patient name"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="tablet:flex-1"
-            />
-            <Select
-              label="Status"
-              options={statusFilterOptions}
-              value={statusFilter}
-              onChange={setStatusFilter}
-              className="tablet:w-1/3"
-            />
-          </div>
-          <p className="type-caption-s text-text-secondary" aria-live="polite">
-            Showing {visible.length} of {appointments.length} appointments
-          </p>
-          <Table<Row>
-            caption="Appointments"
-            rows={visible}
-            rowKey={(r) => r.id}
-            columns={columns}
-            emptyText="No appointments match your search or filter."
-          />
-        </Card>
-
+      {/* Next appointments today */}
         <Card title="Next appointments today">
           {upcoming.length === 0 ? (
             <p className="type-body-regular-s text-text-secondary">No more appointments today.</p>
           ) : (
-            <ol className="flex flex-col divide-y divide-border-default">
+            <ol className="grid grid-cols-1 divide-y divide-border-default tablet:grid-cols-3 tablet:gap-md tablet:divide-y-0">
               {upcoming.map((a) => (
                 <li key={a.id}>
                   <AppointmentCard
@@ -206,7 +172,44 @@ export function AppointmentsScreen() {
             </ol>
           )}
         </Card>
-      </div>
+
+      {/* Appointment list — same layout as Patients › Admit Patient List */}
+      <Card className="min-w-0">
+        <div className="flex flex-col gap-sm desktop:flex-row desktop:items-center desktop:justify-between">
+          <h2 className="type-heading-semibold-s">Appointment list</h2>
+          <div className="flex flex-col gap-sm tablet:flex-row tablet:items-center desktop:w-2/3">
+            <div className="min-w-0 flex-1">
+              <Search
+                aria-label="Search appointments by patient name"
+                placeholder="Search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+            <Button size="lg" icon="add" onClick={() => setBookingOpen(true)}>Book an appointment</Button>
+          </div>
+        </div>
+        <div className="flex flex-col gap-sm tablet:flex-row tablet:items-end tablet:justify-between">
+          <Select
+            label="Status"
+            options={statusFilterOptions}
+            value={statusFilter}
+            onChange={setStatusFilter}
+            className="tablet:w-1/3 desktop:w-1/4"
+          />
+          <p className="type-caption-m text-text-secondary" aria-live="polite">
+            Showing {visible.length} of {appointments.length} appointments
+          </p>
+        </div>
+        <Table<Row>
+          caption="Appointments"
+          header="plain"
+          rows={visible}
+          rowKey={(r) => r.id}
+          columns={columns}
+          emptyText="No appointments match your search or filter."
+        />
+      </Card>
 
       <p className="sr-only" role="status">{announcement}</p>
 
