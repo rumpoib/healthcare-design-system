@@ -50,30 +50,46 @@ Stack: **React 19 + Tailwind CSS 4 + TypeScript**. Dark theme: `data-theme="dark
 
 ## 3. Layout skeleton (copy this)
 
+For DocPortal screens use the shared frame `DocPortalShell` (`src/screens/DocPortalShell.tsx`): it adds
+`AppShell`, `SideNav` and the header buttons. For a new product use `AppShell` + `SideNav` directly.
+
 ```tsx
-<AppShell
-  title="Patients"
-  nav={<SideNav items={navItems} activeId="patients" user={{ name: 'Dr. Paolo Rodon', role: 'Nephrologist' }} />}
-  actions={<>
-    <IconButton icon="notify" label="Notifications" />
-    <IconButton icon="settings" label="Settings" />
-    <IconButton icon="faq" label="Help" />
-  </>}
->
+<DocPortalShell active="patients" title="Patients">
   {/* KPI row */}
   <div className="grid grid-cols-1 gap-md tablet:grid-cols-2 desktop:grid-cols-4">
     <StatCard title="Total patients" value="10,421" change="+15.2%" description="Last 7 days" />
   </div>
-  {/* Main + side column */}
-  <div className="grid grid-cols-1 gap-md desktop:grid-cols-3">
-    <Card title="Patient list" className="desktop:col-span-2" action={<Button size="sm" icon="add">Add a patient</Button>}>
-      <Search aria-label="Search patients" />
-      <Table caption="Patient list" rows={rows} rowKey={(r) => r.id} columns={columns} />
-    </Card>
-    <Card title="Upcoming appointments">…</Card>
-  </div>
-</AppShell>
+
+  {/* List card — the standard list header (see 3.1) */}
+  <Card>
+    <div className="flex flex-col gap-sm desktop:flex-row desktop:items-center desktop:justify-between">
+      <h2 className="type-heading-semibold-s">Admit Patient List</h2>
+      <div className="flex flex-col gap-sm tablet:flex-row tablet:items-center desktop:w-2/3">
+        <div className="min-w-0 flex-1">
+          <Search aria-label="Search patients" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        <Button size="lg" icon="add" onClick={openForm}>Add a Patient</Button>
+      </div>
+    </div>
+    <Table caption="Patient list" header="plain" rows={rows} rowKey={(r) => r.id} columns={columns} />
+  </Card>
+</DocPortalShell>
 ```
+
+### 3.1 List header rule (MUST)
+
+Every list/table card has the same header, exactly like **Patients › Admit Patient List** (Figma):
+
+1. **One row:** title (left) · `Search` (grows) · **main action button** (right).
+2. The main action button is **`<Button size="lg" icon="add">`** — never `sm` (24px tall, 12px text: too small
+   to read and to tap). Use `md` only when there is truly no room. Label = verb + object: "Add a Patient",
+   "Book an appointment".
+3. **Filters** (status `Select` etc.) go on a **second row**, under the header — never squeezed into the first row.
+4. **Phone:** the row stacks (title → search → button) and the button is full width (this is automatic with the
+   classes above). Tap targets are at least 44px tall.
+5. The table uses `header="plain"`.
+
+Reference implementations: `src/screens/PatientsScreen.tsx`, `src/screens/AppointmentsScreen.tsx`.
 
 Standard navigation items (DocPortal): Home `home`, Appointments `schedule`, Patients `person`,
 Balance `payment`, Medications `pill`, Reports `report`.
@@ -161,6 +177,8 @@ Inside cards `gap-sm`; between cards `gap-md`; between page sections `gap-lg`.
 - `Button` default `type="button"`. Use `type="submit"` inside forms.
 - Don't put `Card` inside `Card`. Don't put buttons inside table headers.
 - Don't use emojis as icons. Use `Icon`.
+- ⚠ `Button size="sm"` is only for tight spots (inside a table row, a dense toolbar). The main action of a page or
+  card is `lg` (or `md`). Putting the main action in `Card action={…}` next to the title is wrong for list cards — use 3.1.
 
 ---
 
@@ -181,5 +199,6 @@ put it in the screen file (not in `src/components`), and list it under "Missing 
 - [ ] Only components from `src/index.ts` + token classes; no hex, no arbitrary px
 - [ ] Works at 375 / 768 / 1280px; tables don't break the page width
 - [ ] Every field has a label; every icon-only button has a label; statuses have text
+- [ ] List cards follow 3.1: title · search · `lg` main button in one row; filters on the next row
 - [ ] Looks right in dark theme (`data-theme="dark"`)
 - [ ] `npm run build` passes (types + WCAG contrast)

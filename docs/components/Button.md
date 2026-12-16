@@ -4,6 +4,12 @@ Primary action button with optional trailing icon. Hover, pressed, focus and dis
 
 **Figma:** [Buttons / buttons](https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=403-731) · **Code:** `src/components/Button/` · **Import:** `import { Button } from './src'`
 
+## Size rule
+
+- `lg` — the main action of a page or list card ("Add a Patient", "Book an appointment"). See AGENTS.md §3.1.
+- `md` — form submit buttons, actions in dialogs.
+- `sm` — only in tight spots (table rows, dense toolbars). Never the main action: 24px tall with 12px text.
+
 ## When to use
 - The main action of a card, form or page: "Save", "Add a patient", "Book".
 
