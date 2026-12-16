@@ -24,3 +24,5 @@ export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox';
 export { Textarea, type TextareaProps } from './components/Textarea/Textarea';
 export { Gauge, type GaugeProps } from './components/Gauge/Gauge';
 export { BarList, type BarListProps, type BarListItem } from './components/BarList/BarList';
+export { Menu, type MenuProps, type MenuItem } from './components/Menu/Menu';
+export { Popover, type PopoverProps } from './components/Popover/Popover';

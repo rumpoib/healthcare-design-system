@@ -96,27 +96,6 @@ export const medications: MedicationRow[] = meds.map(([name, gender, age, weight
   activeMeds,
 }));
 
-export interface UpcomingAppointment {
-  patientName: string;
-  type: string;
-  time: string;
-  price: string;
-}
-export const upcomingByDay: Record<string, UpcomingAppointment[]> = {
-  '2025-12-03': [
-    { patientName: 'Ellie Jenkins', type: 'Consultation', time: '9:00 AM', price: '€ 40' },
-    { patientName: 'Paul Tom', type: 'Follow-up', time: '1:30 PM', price: '€ 40' },
-  ],
-  '2025-12-04': [
-    { patientName: 'Joyce Doe', type: 'Consultation', time: '11:00 AM', price: '€ 40' },
-    { patientName: 'Brad Bouchard', type: 'Meet-up', time: '4:00 PM', price: '€ 40' },
-    { patientName: 'Kevin Keeghan', type: 'Follow-up', time: '2:00 PM', price: '€ 40' },
-    { patientName: 'Mark Smith', type: 'Biopsy', time: '7:00 AM', price: '€ 40' },
-  ],
-  '2025-12-05': [
-    { patientName: 'Rosa Zaragoza', type: 'Meet-up', time: '10:00 AM', price: '€ 40' },
-  ],
-};
 
 /* ---------- Active medications (sample data, typical nephrology prescriptions by diagnosis) ---------- */
 
@@ -139,3 +118,47 @@ const byDiagnosis: Record<string, Medication[]> = {
 /** The patient's active medications: the first N typical ones for their diagnosis. */
 export const activeMedications = (row: MedicationRow): Medication[] =>
   (byDiagnosis[row.reason] ?? byDiagnosis.Consultation).slice(0, row.activeMeds);
+
+/* ---------- Appointments (shared by Home and Appointments) ---------- */
+
+export type AppointmentType = 'Consultation' | 'Follow-up' | 'Biopsy' | 'Meet-up';
+export type AppointmentStatus = 'Confirmed' | 'Waiting' | 'Cancelled';
+
+export type Appointment = {
+  id: string;
+  patient: string;
+  type: AppointmentType;
+  /** ISO date, e.g. "2026-11-30" (sorts correctly as text). */
+  date: string;
+  /** 24-hour time, e.g. "09:30" (sorts correctly as text). */
+  time: string;
+  /** Price in euro. */
+  price: number;
+  status: AppointmentStatus;
+};
+
+/**
+ * Demo clock. The sample data is fixed, so "today" and "now" are fixed too;
+ * in the real app these come from the current date and the appointments API.
+ */
+export const TODAY = '2026-11-30';
+export const NOW = '10:00';
+
+export const sampleAppointments: Appointment[] = [
+  { id: 'a1', patient: 'Ellie Jenkins', type: 'Consultation', date: TODAY, time: '08:30', price: 40, status: 'Confirmed' },
+  { id: 'a2', patient: 'Vick Davis', type: 'Biopsy', date: TODAY, time: '09:15', price: 120, status: 'Cancelled' },
+  { id: 'a3', patient: 'Joyce Doe', type: 'Consultation', date: TODAY, time: '11:00', price: 40, status: 'Confirmed' },
+  { id: 'a4', patient: 'Marco Bellini', type: 'Follow-up', date: TODAY, time: '12:30', price: 30, status: 'Waiting' },
+  { id: 'a5', patient: 'Rosa Zaragoza', type: 'Meet-up', date: TODAY, time: '14:00', price: 25, status: 'Cancelled' },
+  { id: 'a6', patient: 'Brad Bouchard', type: 'Meet-up', date: TODAY, time: '16:00', price: 25, status: 'Confirmed' },
+  { id: 'a7', patient: 'Amira Haddad', type: 'Follow-up', date: TODAY, time: '17:15', price: 30, status: 'Waiting' },
+  { id: 'a8', patient: 'Paul Tom', type: 'Follow-up', date: '2026-12-01', time: '09:00', price: 30, status: 'Confirmed' },
+  { id: 'a9', patient: 'Sofia Lindqvist', type: 'Biopsy', date: '2026-12-02', time: '10:30', price: 120, status: 'Waiting' },
+  { id: 'a10', patient: 'Kenji Watanabe', type: 'Consultation', date: '2026-12-03', time: '15:45', price: 40, status: 'Confirmed' },
+];
+
+/** Sample phone numbers (fictional 555 numbers) for the Call dialog. */
+export const phoneOf = (name: string) => {
+  const n = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 10000, 7);
+  return `+359 88 555 ${String(n).padStart(4, '0')}`;
+};

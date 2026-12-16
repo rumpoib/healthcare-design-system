@@ -147,7 +147,7 @@ export function ComponentsPage() {
           <StatCard title="Total patients" value="10,421" change="+15.2%" trend="positive" description="Data obtained for the last 7 days" />
           <StatCard title="Discharges" value="1,100" change="+12.3%" trend="negative" description="Data obtained for the last 7 days" />
           <Card title="Upcoming Appointments" className="desktop:col-span-2">
-            <AppointmentCard patientName="Joyce Doe" type="Consultation" time="11:00 AM" price="€ 40" onCall={() => {}} onMore={() => {}} />
+            <AppointmentCard patientName="Joyce Doe" type="Consultation" time="11:00 AM" price="€ 40" onCall={() => {}} actions={[{ label: 'View details', icon: 'person', onSelect: () => {} }, { label: 'Cancel appointment', icon: 'close', danger: true, onSelect: () => {} }]} />
           </Card>
         </div>
       </Section>

@@ -24,3 +24,5 @@ Read [AGENTS.md](../../AGENTS.md) first.
 | [Textarea](./Textarea.md) | Multi-line text field with label, help and error — same look as `Input`. |
 | [Gauge](./Gauge.md) | Half-circle progress gauge 0–100. |
 | [BarList](./BarList.md) | Horizontal bar chart for comparing a few named values. |
+| [Menu](./Menu.md) | Small action menu opened from an icon button ("⋯"). ARIA menu: ↑ ↓ Home End, Enter/Space, Esc returns focus. |
+| [Popover](./Popover.md) | Panel attached to an icon button (e.g. Notifications). Non-modal: Esc / click outside closes, focus goes in and back. Optional unread `badge`. |

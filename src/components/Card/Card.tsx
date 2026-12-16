@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { Icon } from '../Icon/Icon';
+import { Menu, type MenuItem } from '../Menu/Menu';
 
 /* ---------- Card ---------- */
 
@@ -78,8 +79,8 @@ export interface AppointmentCardProps {
   price?: string;
   /** Shows the round call button. */
   onCall?: () => void;
-  /** Shows the "more" (…) button. */
-  onMore?: () => void;
+  /** Actions in the "⋯" menu, e.g. View details, Reschedule, Cancel. */
+  actions?: MenuItem[];
   className?: string;
 }
 
@@ -87,7 +88,7 @@ const roundIconBtn =
   'inline-flex items-center justify-center rounded-lg bg-element-button p-xxs text-text-on-color transition-colors hover:bg-action-primary-hover hover:text-action-primary-hover-text';
 
 /** One upcoming appointment. Figma: Cards / "patients" (used in "Upcoming Appointments"). */
-export function AppointmentCard({ patientName, type, time, price, onCall, onMore, className }: AppointmentCardProps) {
+export function AppointmentCard({ patientName, type, time, price, onCall, actions, className }: AppointmentCardProps) {
   return (
     <article className={cn('flex flex-col gap-xs bg-background-surface p-md text-text-primary', className)}>
       <div className="flex items-center justify-between gap-sm">
@@ -109,11 +110,7 @@ export function AppointmentCard({ patientName, type, time, price, onCall, onMore
           </span>
           {price && <span>{price}</span>}
         </div>
-        {onMore && (
-          <button type="button" onClick={onMore} className="rounded-xs" aria-label={`More options for ${patientName}`}>
-            <Icon name="ellipsis" size={24} />
-          </button>
-        )}
+        {actions && actions.length > 0 && <Menu label={`More options for ${patientName}`} items={actions} />}
       </div>
     </article>
   );

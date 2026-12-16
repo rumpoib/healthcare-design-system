@@ -22,6 +22,15 @@ const scenarios = [
   ['Components · Select open', '#components', async (p) => { await p.getByRole('combobox', { name: 'Specialty' }).click(); }],
   ['Tokens', '#tokens'],
   ['Home', '#home'],
+  ['Home · notifications open', '#home', async (p) => { await p.getByRole('button', { name: /^Notifications/ }).click(); }],
+  ['Home · settings', '#home', async (p) => { await p.getByRole('button', { name: 'Settings' }).click(); }],
+  ['Home · help', '#home', async (p) => { await p.getByRole('button', { name: 'Help' }).click(); }],
+  ['Home · call dialog', '#home', async (p) => { await p.getByRole('button', { name: 'Call Joyce Doe' }).click(); }],
+  ['Home · more menu', '#home', async (p) => { await p.getByRole('button', { name: 'More options for Joyce Doe' }).click(); }],
+  ['Home · cancel confirmation', '#home', async (p) => {
+    await p.getByRole('button', { name: 'More options for Joyce Doe' }).click();
+    await p.getByRole('menuitem', { name: 'Cancel appointment' }).click();
+  }],
   ['Appointments', '#appointments'],
   ['Appointments · booking dialog', '#appointments', async (p) => { await p.getByRole('button', { name: 'Book an appointment' }).click(); }],
   ['Patients', '#patients'],

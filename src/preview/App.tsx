@@ -49,6 +49,13 @@ export function App() {
   }, [dark]);
 
   useEffect(() => {
+    const el = document.documentElement;
+    const mo = new MutationObserver(() => setDark(el.dataset.theme === 'dark'));
+    mo.observe(el, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+
+  useEffect(() => {
     const onHash = () => {
       setRoute(currentRoute());
       window.scrollTo(0, 0);

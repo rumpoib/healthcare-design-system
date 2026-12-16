@@ -111,12 +111,14 @@ Balance `payment`, Medications `pill`, Reports `report`.
 | `Badge` | Status text: Confirmed `success`, Waiting/Pending `warning`, Cancelled `error`, Info `info` | Buttons, counters |
 | `Card` | Group related content with an optional title + action | Whole pages |
 | `StatCard` | One KPI number with trend | Lists |
-| `AppointmentCard` | One upcoming appointment (patient, type, time, price, call) | Appointment history tables |
+| `AppointmentCard` | One upcoming appointment (patient, type, time, price, `onCall`, `actions` menu) | Appointment history tables |
 | `Modal` | Forms and confirmations on top of the page (`size="md"` / `"lg"`) | Long multi-step flows (use a page) |
 | `Checkbox` | Yes/no options, multiple choice | One choice from a list (use `Select`) |
 | `Textarea` | Multi-line text: address, notes | Single line (use `Input`) |
 | `Gauge` | One progress value 0–100 (goal reached) | Comparing several values |
 | `BarList` | Comparing a few named values (≤ 10) with horizontal bars; value always written as text | Time series / trends over many points |
+| `Menu` | "⋯" action menu on a row/card: View details, Reschedule, Cancel (`danger`) | Navigation (use links) |
+| `Popover` | Small panel attached to a header icon (Notifications), with optional `badge` count | Forms (use `Modal`) |
 | `Avatar` | Person photo or placeholder (32/40/48/64) | Logos |
 | `Logo` | DocPortal brand (24/32/40/48) | Decorative icons |
 | `Icon` | Icons from the set (16/24/32), color = current text color | Images/illustrations |
