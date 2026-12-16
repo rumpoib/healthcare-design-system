@@ -117,3 +117,25 @@ export const upcomingByDay: Record<string, UpcomingAppointment[]> = {
     { patientName: 'Rosa Zaragoza', type: 'Meet-up', time: '10:00 AM', price: '€ 40' },
   ],
 };
+
+/* ---------- Active medications (sample data, typical nephrology prescriptions by diagnosis) ---------- */
+
+export interface Medication {
+  name: string;
+  dose: string;
+  frequency: string;
+}
+const m = (name: string, dose: string, frequency: string): Medication => ({ name, dose, frequency });
+const byDiagnosis: Record<string, Medication[]> = {
+  UTI: [m('Nitrofurantoin', '100 mg', 'Twice daily'), m('Ciprofloxacin', '500 mg', 'Twice daily')],
+  'Kidney Stones': [m('Tamsulosin', '0.4 mg', 'Once daily'), m('Potassium citrate', '10 mEq', 'Three times daily'), m('Ibuprofen', '400 mg', 'As needed')],
+  'CKD Stage 3': [m('Ramipril', '5 mg', 'Once daily'), m('Furosemide', '40 mg', 'Once daily'), m('Calcium carbonate', '500 mg', 'With meals'), m('Atorvastatin', '20 mg', 'Once daily')],
+  'Kidney Transplant': [m('Tacrolimus', '2 mg', 'Twice daily'), m('Mycophenolate mofetil', '500 mg', 'Twice daily'), m('Prednisone', '5 mg', 'Once daily'), m('Valganciclovir', '450 mg', 'Once daily')],
+  Consultation: [m('Lisinopril', '10 mg', 'Once daily'), m('Amlodipine', '5 mg', 'Once daily'), m('Atorvastatin', '20 mg', 'Once daily')],
+  Biopsy: [m('Paracetamol', '500 mg', 'As needed'), m('Omeprazole', '20 mg', 'Once daily'), m('Furosemide', '40 mg', 'Once daily')],
+  'Meet-up': [m('Losartan', '50 mg', 'Once daily'), m('Hydrochlorothiazide', '12.5 mg', 'Once daily'), m('Metformin', '500 mg', 'Twice daily')],
+  'Follow-up': [m('Ramipril', '5 mg', 'Once daily'), m('Sodium bicarbonate', '500 mg', 'Twice daily'), m('Vitamin D3', '1000 IU', 'Once daily')],
+};
+/** The patient's active medications: the first N typical ones for their diagnosis. */
+export const activeMedications = (row: MedicationRow): Medication[] =>
+  (byDiagnosis[row.reason] ?? byDiagnosis.Consultation).slice(0, row.activeMeds);

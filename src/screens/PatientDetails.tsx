@@ -1,5 +1,5 @@
 import { Avatar, Badge, Button, Modal, Table, type BadgeTone } from '../index';
-import { medications, patients, transactions, type Patient, type Transaction, type TxnStatus } from './data';
+import { activeMedications, medications, patients, transactions, type Patient, type Transaction, type TxnStatus } from './data';
 
 // Patient details opened from any table (Patients, Balance, Medications).
 // Combines what the sample data knows about one person.
@@ -13,7 +13,7 @@ export function PatientNameButton({ name, onOpen }: { name: string; onOpen: (nam
       type="button"
       onClick={() => onOpen(name)}
       aria-haspopup="dialog"
-      className="rounded-xs text-left text-text-link underline decoration-1 underline-offset-4 hover:decoration-2"
+      className="-mx-xs cursor-pointer rounded-xs px-xs py-xxs text-left text-text-link transition-colors hover:bg-option-hover hover:text-text-primary"
     >
       {name}
     </button>
@@ -67,9 +67,25 @@ export function PatientDetailsModal({ name, extra = [], onClose }: PatientDetail
             </dl>
           </section>
 
-          <section aria-labelledby="pd-meds" className="flex flex-wrap items-center justify-between gap-sm">
-            <h3 id="pd-meds" className="type-heading-semibold-xs">Medications</h3>
-            {med ? <Badge tone="success">{med.activeMeds} Active</Badge> : <span className="type-body-regular-s text-text-secondary">No data</span>}
+          <section aria-labelledby="pd-meds" className="flex flex-col gap-xs">
+            <div className="flex flex-wrap items-center justify-between gap-sm">
+              <h3 id="pd-meds" className="type-heading-semibold-xs">Medications</h3>
+              {med && <Badge tone="success">{med.activeMeds} Active</Badge>}
+            </div>
+            {med && med.activeMeds > 0 ? (
+              <ul className="flex flex-col divide-y divide-border-default rounded-sm bg-option-default px-sm">
+                {activeMedications(med).map((x) => (
+                  <li key={x.name} className="flex flex-wrap items-baseline justify-between gap-x-sm py-xs">
+                    <span className="type-body-semibold-m">
+                      {x.name} <span className="type-body-regular-s text-text-secondary">{x.dose}</span>
+                    </span>
+                    <span className="type-body-regular-s">{x.frequency}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="type-body-regular-s text-text-secondary">{med ? 'No active medications.' : 'No medication data.'}</p>
+            )}
           </section>
 
           <section aria-labelledby="pd-pay" className="flex flex-col gap-xs">
@@ -96,13 +112,7 @@ export function PatientDetailsModal({ name, extra = [], onClose }: PatientDetail
           </section>
 
           <div className="flex flex-wrap justify-end gap-sm">
-            <a
-              href="#appointments"
-              onClick={onClose}
-              className="inline-flex items-center gap-xs rounded-sm bg-action-primary px-sm py-3 type-body-semibold-m text-text-on-color transition-colors hover:bg-action-primary-hover hover:text-action-primary-hover-text"
-            >
-              Book appointment
-            </a>
+            <Button onClick={onClose}>Got it</Button>
           </div>
         </div>
       )}
