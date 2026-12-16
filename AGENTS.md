@@ -116,6 +116,7 @@ Balance `payment`, Medications `pill`, Reports `report`.
 | `Checkbox` | Yes/no options, multiple choice | One choice from a list (use `Select`) |
 | `Textarea` | Multi-line text: address, notes | Single line (use `Input`) |
 | `Gauge` | One progress value 0–100 (goal reached) | Comparing several values |
+| `BarList` | Comparing a few named values (≤ 10) with horizontal bars; value always written as text | Time series / trends over many points |
 | `Avatar` | Person photo or placeholder (32/40/48/64) | Logos |
 | `Logo` | DocPortal brand (24/32/40/48) | Decorative icons |
 | `Icon` | Icons from the set (16/24/32), color = current text color | Images/illustrations |
@@ -185,7 +186,7 @@ Inside cards `gap-sm`; between cards `gap-md`; between page sections `gap-lg`.
 ## 7. Not in the system yet (don't invent — compose and report)
 
 Secondary / ghost button variants, Radio, Toggle, Date picker (use `Input type="date"`),
-Tabs, Filter chips, Toast, Tooltip, Pagination, Charts, Carousel, page subtitle slot in `AppShell`,
+Tabs, Filter chips, Toast, Tooltip, Pagination, line/area charts, Carousel, page subtitle slot in `AppShell`,
 two-line table cells (compose them in `render`).
 A plain tick/check-mark icon does not exist — `checkbox` is an empty box.
 If a screen needs one: build the smallest version from tokens + existing components,

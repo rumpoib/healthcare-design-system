@@ -23,3 +23,4 @@ Read [AGENTS.md](../../AGENTS.md) first.
 | [Checkbox](./Checkbox.md) | Real checkbox with a visible label, drawn with the `checkbox` icons. |
 | [Textarea](./Textarea.md) | Multi-line text field with label, help and error — same look as `Input`. |
 | [Gauge](./Gauge.md) | Half-circle progress gauge 0–100. |
+| [BarList](./BarList.md) | Horizontal bar chart for comparing a few named values. |

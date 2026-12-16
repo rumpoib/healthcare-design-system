@@ -23,3 +23,4 @@ export { Modal, type ModalProps } from './components/Modal/Modal';
 export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox';
 export { Textarea, type TextareaProps } from './components/Textarea/Textarea';
 export { Gauge, type GaugeProps } from './components/Gauge/Gauge';
+export { BarList, type BarListProps, type BarListItem } from './components/BarList/BarList';
