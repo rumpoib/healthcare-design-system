@@ -40,7 +40,7 @@ export function Logo({ size = 32, showText = true, className }: LogoProps) {
         </defs>
       </svg>
       {showText && (
-        <span className="font-secondary font-bold leading-none text-primary-300" style={{ fontSize: textSize[size] }}>
+        <span className="font-secondary font-bold leading-none text-element-logo-text" style={{ fontSize: textSize[size] }}>
           DocPortal
         </span>
       )}

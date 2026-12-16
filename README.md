@@ -45,6 +45,13 @@ Every semantic color pair is checked against **WCAG 2.2 AA** in light and dark t
 npm run check:contrast
 ```
 
+Every screen and its main states (dialogs, menus, reports) are also checked with **axe** (WCAG 2.2 A/AA),
+in light and dark theme, on desktop and phone — 55 checks:
+
+```bash
+npm run check:a11y
+```
+
 ## Components
 
 ```tsx

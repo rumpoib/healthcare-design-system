@@ -37,6 +37,8 @@ const PAIRS = [
   ['nav.active-text', 'nav.active', TEXT, 'Active navigation item'],
   ['nav.active-indicator', 'background.surface', UI, 'Active navigation bar'],
   ['text.on-color', 'action.danger', TEXT, 'Danger button label'],
+  ['element.logo-text', 'background.surface', UI, 'Logo word mark (large bold text, 3:1)'],
+  ['element.logo-text', 'background.default', TEXT, 'Logo word mark, small sizes'],
   ['chart.fill', 'chart.track', UI, 'Gauge fill vs track'],
   ['chart.fill', 'background.surface', UI, 'Gauge fill on card'],
   ['text.primary', 'table.header', TEXT, 'Table header text'],

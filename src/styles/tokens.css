@@ -65,6 +65,7 @@
   --ds-color-element-secondary: var(--ds-primitive-color-secondary-300);
   --ds-color-element-hover: var(--ds-primitive-color-secondary-500);
   --ds-color-element-active: var(--ds-primitive-color-secondary-400);
+  --ds-color-element-logo-text: var(--ds-primitive-color-primary-300);
   --ds-color-state-success: var(--ds-primitive-color-state-success);
   --ds-color-state-warning: var(--ds-primitive-color-state-caution);
   --ds-color-state-error: var(--ds-primitive-color-state-error);
@@ -166,6 +167,7 @@
   --ds-color-element-secondary: var(--ds-primitive-color-secondary-500);
   --ds-color-element-hover: var(--ds-primitive-color-secondary-500);
   --ds-color-element-active: var(--ds-primitive-color-secondary-400);
+  --ds-color-element-logo-text: var(--ds-primitive-color-primary-200);
   --ds-color-state-success: var(--ds-primitive-color-state-success-light);
   --ds-color-state-warning: var(--ds-primitive-color-state-caution-light);
   --ds-color-state-error: var(--ds-primitive-color-state-error-light);
@@ -239,6 +241,7 @@
   --color-element-secondary: var(--ds-color-element-secondary);
   --color-element-hover: var(--ds-color-element-hover);
   --color-element-active: var(--ds-color-element-active);
+  --color-element-logo-text: var(--ds-color-element-logo-text);
   --color-state-success: var(--ds-color-state-success);
   --color-state-warning: var(--ds-color-state-warning);
   --color-state-error: var(--ds-color-state-error);

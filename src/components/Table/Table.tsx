@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { Icon } from '../Icon/Icon';
 
@@ -49,6 +49,19 @@ export function Table<Row extends object>({
   className,
 }: TableProps<Row>) {
   const [sort, setSort] = useState<Sort>(null);
+  // When the table is wider than its box (phones), the box scrolls sideways. Make it focusable then,
+  // so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const check = () => setScrollable(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [rows.length, columns.length]);
 
   const sorted = useMemo(() => {
     if (!sort) return rows;
@@ -65,7 +78,11 @@ export function Table<Row extends object>({
     setSort((s) => (s?.key === key ? (s.dir === 'asc' ? { key, dir: 'desc' } : null) : { key, dir: 'asc' }));
 
   return (
-    <div className={cn('w-full overflow-x-auto rounded-sm bg-background-surface', className)}>
+    <div
+      ref={scrollRef}
+      className={cn('w-full overflow-x-auto rounded-sm bg-background-surface', className)}
+      {...(scrollable ? { tabIndex: 0, role: 'region', 'aria-label': `${caption} (scrolls sideways)` } : {})}
+    >
       <table className="w-full border-collapse text-left">
         <caption className={cn('text-left type-heading-semibold-s', showCaption ? 'pb-sm' : 'sr-only')}>{caption}</caption>
         <thead>

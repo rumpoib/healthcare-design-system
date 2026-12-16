@@ -203,3 +203,5 @@ put it in the screen file (not in `src/components`), and list it under "Missing 
 - [ ] List cards follow 3.1: title · search · `lg` main button in one row; filters on the next row
 - [ ] Looks right in dark theme (`data-theme="dark"`)
 - [ ] `npm run build` passes (types + WCAG contrast)
+- [ ] `npm run check:a11y` passes (axe, WCAG 2.2 A/AA on every screen, light/dark, desktop/phone).
+      If you add a new screen, add it to `scripts/check-a11y.cjs`.

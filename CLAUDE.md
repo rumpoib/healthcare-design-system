@@ -11,6 +11,7 @@ generated from the Figma file "Rumen's Design System".
 - `npm run build` — regenerates tokens, runs the WCAG contrast check, type-checks, builds
 - `npm run tokens` — regenerate `src/styles/tokens.css` from `tokens/tokens.json`
 - `npm run check:contrast` — contrast check only
+- `npm run check:a11y` — axe accessibility check (WCAG 2.2 A/AA) of every screen and main state, light/dark, desktop/phone
 
 ## Changing the design system itself
 
