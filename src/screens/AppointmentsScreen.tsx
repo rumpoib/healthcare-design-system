@@ -157,7 +157,7 @@ export function AppointmentsScreen() {
         <Card
           title="Appointment list"
           className="min-w-0 desktop:col-span-2"
-          action={<Button size="sm" icon="add" onClick={() => setBookingOpen(true)}>Book appointment</Button>}
+          action={<Button size="lg" icon="add" className="w-full tablet:w-auto" onClick={() => setBookingOpen(true)}>Book appointment</Button>}
         >
           <div className="flex flex-col gap-sm tablet:flex-row tablet:items-end">
             <Search

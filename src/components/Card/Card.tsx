@@ -20,7 +20,7 @@ export function Card({ title, action, children, className, ...rest }: CardProps)
   return (
     <section className={cn('flex flex-col gap-sm rounded-md bg-background-surface p-md text-text-primary', className)} {...rest}>
       {(title || action) && (
-        <header className="flex items-center justify-between gap-sm">
+        <header className="flex flex-wrap items-center justify-between gap-sm">
           {title && <h2 className="type-heading-semibold-s">{title}</h2>}
           {action}
         </header>
