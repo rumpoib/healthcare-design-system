@@ -111,9 +111,7 @@ export function PatientDetailsModal({ name, extra = [], onClose }: PatientDetail
             )}
           </section>
 
-          <div className="flex flex-wrap justify-end gap-sm">
-            <Button onClick={onClose}>Got it</Button>
-          </div>
+          <Button className="w-full" onClick={onClose}>Got it</Button>
         </div>
       )}
     </Modal>

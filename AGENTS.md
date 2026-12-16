@@ -178,6 +178,8 @@ Inside cards `gap-sm`; between cards `gap-md`; between page sections `gap-lg`.
 - `Button` default `type="button"`. Use `type="submit"` inside forms.
 - Don't put `Card` inside `Card`. Don't put buttons inside table headers.
 - Don't use emojis as icons. Use `Icon`.
+- Buttons at the bottom of a `Modal` (Got it, Complete, Clear …) fill the width: `className="w-full"`.
+  Several of them stack vertically, one per row (see Register a Patient). No half-empty footer rows.
 - ⚠ `Button size="sm"` is only for tight spots (inside a table row, a dense toolbar). The main action of a page or
   card is `lg` (or `md`). Putting the main action in `Card action={…}` next to the title is wrong for list cards — use 3.1.
 
