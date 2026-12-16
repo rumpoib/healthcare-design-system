@@ -35,6 +35,10 @@ const PAIRS = [
   ['text.secondary', 'background.disabled', 0, 'Disabled input text (exempt from WCAG)'],
   ['text.secondary', 'background.surface', TEXT, 'Placeholder / field label'],
   ['nav.active-text', 'nav.active', TEXT, 'Active navigation item'],
+  ['nav.active-indicator', 'background.surface', UI, 'Active navigation bar'],
+  ['text.on-color', 'action.danger', TEXT, 'Danger button label'],
+  ['chart.fill', 'chart.track', UI, 'Gauge fill vs track'],
+  ['chart.fill', 'background.surface', UI, 'Gauge fill on card'],
   ['text.primary', 'table.header', TEXT, 'Table header text'],
   ['text.primary', 'table.row-hover', TEXT, 'Table row, hover'],
   ['state.success', 'background.surface', TEXT, 'Positive trend on card'],
@@ -56,6 +60,7 @@ function resolve(ref, mode) {
   if (!node) throw new Error(`Unknown token: ${ref}`);
   const raw = mode === 'dark' && node.$extensions?.mode?.dark ? node.$extensions.mode.dark : node.$value;
   const m = /^\{(.+)\}$/.exec(raw);
+  if (!m && raw.length === 9) return raw.slice(0, 7); // ignore alpha for #rrggbbaa
   return m ? resolve(m[1], 'light') : raw;
 }
 function luminance(hex) {

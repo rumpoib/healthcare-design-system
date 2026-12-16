@@ -36,9 +36,9 @@ export function SideNav({ items, activeId, user, footer, onNavigate, className }
         <Logo size={48} />
         {user && (
           <div className="flex items-center gap-3">
-            <Avatar name={user.name} src={user.avatarSrc} size={64} />
-            <div className="flex flex-col gap-xs type-body-regular-m text-text-primary">
-              <span>{user.name}</span>
+            <Avatar name={user.name} src={user.avatarSrc} size={48} />
+            <div className="flex flex-col gap-xxs type-body-regular-m text-text-primary">
+              <span className="type-heading-semibold-s">{user.name}</span>
               {user.role && <span className="text-text-secondary">{user.role}</span>}
             </div>
           </div>
@@ -56,7 +56,7 @@ export function SideNav({ items, activeId, user, footer, onNavigate, className }
                     className={cn(
                       'flex items-center gap-xs rounded-md p-xs type-heading-semibold-s transition-colors',
                       active
-                        ? 'border-r-8 border-solid border-nav-active-text bg-nav-active text-nav-active-text'
+                        ? 'border-r-8 border-solid border-nav-active-indicator bg-nav-active text-nav-active-text'
                         : 'text-text-primary hover:bg-option-default',
                     )}
                   >

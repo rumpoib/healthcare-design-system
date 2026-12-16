@@ -1,8 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
-  AppShell, AppointmentCard, Badge, Button, Card, IconButton, Input, Search, Select, SideNav, StatCard, Table,
-  type BadgeTone, type SelectOption, type SideNavItem, type TableColumn,
+  AppointmentCard, Badge, Button, Card, IconButton, Input, Search, Select, StatCard, Table,
+  type BadgeTone, type SelectOption, type TableColumn,
 } from '../index';
+import { DocPortalShell } from './DocPortalShell';
 
 // Appointments screen for DocPortal (Figma: Desktop Dashboard › Appointments).
 // Built only from design-system components and token classes.
@@ -59,14 +60,6 @@ const statusFilterOptions: SelectOption[] = [
 ];
 const typeOptions: SelectOption[] = appointmentTypes.map((t) => ({ value: t, label: t }));
 
-const navItems: SideNavItem[] = [
-  { id: 'home', label: 'Home', icon: 'home', href: '#home' },
-  { id: 'appointments', label: 'Appointments', icon: 'schedule', href: '#appointments' },
-  { id: 'patients', label: 'Patients', icon: 'person', href: '#patients' },
-  { id: 'balance', label: 'Balance', icon: 'payment', href: '#balance' },
-  { id: 'medications', label: 'Medications', icon: 'pill', href: '#medications' },
-  { id: 'reports', label: 'Reports', icon: 'report', href: '#reports' },
-];
 
 /* ---------- Formatting ---------- */
 
@@ -84,7 +77,6 @@ const formatPrice = (euro: number) => `€ ${euro}`;
 /* ---------- Screen ---------- */
 
 export function AppointmentsScreen() {
-  const [activeNav, setActiveNav] = useState('appointments');
   const [appointments, setAppointments] = useState<Appointment[]>(sampleAppointments);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -146,24 +138,7 @@ export function AppointmentsScreen() {
   };
 
   return (
-    <AppShell
-      title="Appointments"
-      nav={
-        <SideNav
-          items={navItems}
-          activeId={activeNav}
-          onNavigate={(item, e) => { e.preventDefault(); setActiveNav(item.id); }}
-          user={{ name: 'Dr. Paolo Rodon', role: 'Nephrologist' }}
-        />
-      }
-      actions={
-        <>
-          <IconButton icon="notify" label="Notifications" />
-          <IconButton icon="settings" label="Settings" />
-          <IconButton icon="faq" label="Help" />
-        </>
-      }
-    >
+    <DocPortalShell active="appointments" title="Appointments">
       {/* Today's key numbers */}
       <section aria-labelledby="today-heading" className="flex flex-col gap-sm">
         <h2 id="today-heading" className="type-heading-semibold-s">
@@ -236,7 +211,7 @@ export function AppointmentsScreen() {
       <p className="sr-only" role="status">{announcement}</p>
 
       <BookingDialog open={bookingOpen} onClose={() => setBookingOpen(false)} onBook={book} />
-    </AppShell>
+    </DocPortalShell>
   );
 }
 

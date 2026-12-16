@@ -86,20 +86,25 @@ Balance `payment`, Medications `pill`, Reports `report`.
 |---|---|---|
 | `AppShell` | The frame of every screen (nav + header + content), responsive with mobile drawer | Nested inside another layout |
 | `SideNav` | Main app navigation (inside `AppShell nav`) | Tabs, in-page filters |
-| `Button` | The main action of an area ("Save", "Add a patient"). Sizes `lg` `md` `sm` | Navigation to another page (use `<a>`), icon-only toolbars (use `IconButton`) |
-| `IconButton` | Icon-only actions: header tools, call, more. `variant="ghost"` or `"filled"` | Primary actions with text |
+| `Button` | The main action of an area ("Save", "Add a patient"). Sizes `lg` `md` `sm`; `variant="danger"` for Clear/Delete | Navigation to another page (use `<a>`), icon-only toolbars (use `IconButton`) |
+| `IconButton` | Icon-only actions: header tools (`variant="raised"`), call (`"filled"`), more (`"ghost"`) | Primary actions with text |
 | `Input` | Single-line text, numbers, dates. `label`, `help`, `error`, optional `icon` | Choosing from a fixed list (use `Select`) |
 | `Search` | Filtering lists/tables | Forms |
 | `Select` | Choose one option from a list (≥ 4 options) | Free text |
-| `Table` | Lists of records: patients, transactions, medications. Sortable, `render` for custom cells | Layout |
+| `Table` | Lists of records: patients, transactions, medications. Sortable, `render` for custom cells; `header="plain"` on app screens | Layout |
 | `Badge` | Status text: Confirmed `success`, Waiting/Pending `warning`, Cancelled `error`, Info `info` | Buttons, counters |
 | `Card` | Group related content with an optional title + action | Whole pages |
 | `StatCard` | One KPI number with trend | Lists |
 | `AppointmentCard` | One upcoming appointment (patient, type, time, price, call) | Appointment history tables |
+| `Modal` | Forms and confirmations on top of the page (`size="md"` / `"lg"`) | Long multi-step flows (use a page) |
+| `Checkbox` | Yes/no options, multiple choice | One choice from a list (use `Select`) |
+| `Textarea` | Multi-line text: address, notes | Single line (use `Input`) |
+| `Gauge` | One progress value 0–100 (goal reached) | Comparing several values |
 | `Avatar` | Person photo or placeholder (32/40/48/64) | Logos |
 | `Logo` | DocPortal brand (24/32/40/48) | Decorative icons |
 | `Icon` | Icons from the set (16/24/32), color = current text color | Images/illustrations |
 
+Complete example app (6 screens, use as reference): `src/screens/` — `DocPortalShell.tsx` is the shared frame.
 Full props and examples: `docs/components/<Name>.md`. Live preview: `npm run dev`.
 
 **Working from a Figma design?** Look up the Figma node / main component id in [`figma-map.json`](./figma-map.json)
@@ -107,7 +112,7 @@ and use the mapped component with the listed prop mapping. Never re-create a map
 
 **Icons available** (`<Icon name=…>`): add, arrow-down, arrow-left, arrow-right, arrow-up, calendar,
 checkbox (empty box), checkbox-checked, close, ellipsis, error, faq, home, menu, more, notify, payment, person, phone,
-pill, report, schedule, search, settings, time, trash, warning.
+pill, report, schedule, search, settings, time, trash, warning, group, bank, vitals, trending-up.
 
 ---
 
@@ -161,7 +166,7 @@ Inside cards `gap-sm`; between cards `gap-md`; between page sections `gap-lg`.
 
 ## 7. Not in the system yet (don't invent — compose and report)
 
-Secondary / ghost / danger button variants, Checkbox, Radio, Toggle, Textarea, Date picker, Modal/Dialog,
+Secondary / ghost button variants, Radio, Toggle, Date picker (use `Input type="date"`),
 Tabs, Filter chips, Toast, Tooltip, Pagination, Charts, Carousel, page subtitle slot in `AppShell`,
 two-line table cells (compose them in `render`).
 A plain tick/check-mark icon does not exist — `checkbox` is an empty box.

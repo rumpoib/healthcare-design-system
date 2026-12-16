@@ -25,6 +25,8 @@ export interface TableProps<Row> {
   rows: Row[];
   /** Unique key per row. */
   rowKey: (row: Row) => string;
+  /** `filled` = grey header row (Figma: Tables page). `plain` = white header with a line (Figma: dashboard screens). Default `filled`. */
+  header?: 'filled' | 'plain';
   /** Shown when `rows` is empty. */
   emptyText?: string;
   className?: string;
@@ -36,13 +38,14 @@ type Sort = { key: string; dir: 'asc' | 'desc' } | null;
  * Data table. Figma: Tables page / Header + Cell + Column (as used in the Dashboard screens).
  * Sorting is built in for columns with `sortable`. Scrolls horizontally on small screens.
  */
-export function Table<Row extends Record<string, unknown>>({
+export function Table<Row extends object>({
   caption,
   showCaption,
   columns,
   rows,
   rowKey,
   emptyText = 'No data',
+  header = 'filled',
   className,
 }: TableProps<Row>) {
   const [sort, setSort] = useState<Sort>(null);
@@ -51,8 +54,8 @@ export function Table<Row extends Record<string, unknown>>({
     if (!sort) return rows;
     const factor = sort.dir === 'asc' ? 1 : -1;
     return [...rows].sort((a, b) => {
-      const x = a[sort.key];
-      const y = b[sort.key];
+      const x = a[sort.key as keyof Row] as unknown;
+      const y = b[sort.key as keyof Row] as unknown;
       if (typeof x === 'number' && typeof y === 'number') return (x - y) * factor;
       return String(x).localeCompare(String(y), undefined, { numeric: true }) * factor;
     });
@@ -66,17 +69,18 @@ export function Table<Row extends Record<string, unknown>>({
       <table className="w-full border-collapse text-left">
         <caption className={cn('text-left type-heading-semibold-s', showCaption ? 'pb-sm' : 'sr-only')}>{caption}</caption>
         <thead>
-          <tr className="bg-table-header">
-            {columns.map((c) => {
+          <tr className={header === 'plain' ? 'border-b border-text-secondary' : 'bg-table-header'}>
+            {columns.map((c, ci) => {
               const active = sort?.key === c.key;
               const ariaSort = active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined;
               return (
                 <th
-                  key={c.key}
+                  key={`${c.key}-${ci}`}
                   scope="col"
                   aria-sort={ariaSort}
                   className={cn(
-                    'h-10 px-3 py-xs type-body-semibold-s whitespace-nowrap text-text-primary',
+                    'h-10 px-3 py-xs whitespace-nowrap text-text-primary',
+                    header === 'plain' ? 'type-body-semibold-m' : 'type-body-semibold-s',
                     c.align === 'right' && 'text-right',
                     c.hideOnMobile && 'hidden tablet:table-cell',
                   )}
@@ -112,9 +116,9 @@ export function Table<Row extends Record<string, unknown>>({
           ) : (
             sorted.map((row) => (
               <tr key={rowKey(row)} className="border-b border-border-default transition-colors last:border-b-0 hover:bg-table-row-hover">
-                {columns.map((c) => (
+                {columns.map((c, ci) => (
                   <td
-                    key={c.key}
+                    key={`${c.key}-${ci}`}
                     className={cn(
                       'h-11 px-3 py-xs type-body-regular-s text-text-primary',
                       c.align === 'right' && 'text-right tabular-nums',

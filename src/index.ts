@@ -19,3 +19,7 @@ export {
 } from './components/Card/Card';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton';
 export { AppShell, type AppShellProps } from './components/AppShell/AppShell';
+export { Modal, type ModalProps } from './components/Modal/Modal';
+export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox';
+export { Textarea, type TextareaProps } from './components/Textarea/Textarea';
+export { Gauge, type GaugeProps } from './components/Gauge/Gauge';

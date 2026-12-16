@@ -74,13 +74,18 @@
   --ds-color-action-primary-hover-text: var(--ds-primitive-color-primary-900);
   --ds-color-action-primary-pressed: var(--ds-primitive-color-primary-400);
   --ds-color-action-disabled: var(--ds-primitive-color-neutral-500);
+  --ds-color-action-danger: var(--ds-primitive-color-state-error);
   --ds-color-option-default: var(--ds-primitive-color-primary-100);
   --ds-color-option-hover: var(--ds-primitive-color-primary-200);
   --ds-color-option-selected: var(--ds-primitive-color-primary-300);
-  --ds-color-nav-active: var(--ds-primitive-color-secondary-50);
+  --ds-color-nav-active: var(--ds-primitive-color-secondary-100);
   --ds-color-nav-active-text: var(--ds-primitive-color-secondary-500);
+  --ds-color-nav-active-indicator: var(--ds-primitive-color-secondary-600);
   --ds-color-table-header: var(--ds-primitive-color-neutral-300);
   --ds-color-table-row-hover: var(--ds-primitive-color-primary-100);
+  --ds-color-overlay: #000c1a80;
+  --ds-color-chart-track: var(--ds-primitive-color-neutral-200);
+  --ds-color-chart-fill: var(--ds-primitive-color-primary-400);
   --ds-spacing-xxs: var(--ds-primitive-size-4);
   --ds-spacing-xs: var(--ds-primitive-size-8);
   --ds-spacing-sm: var(--ds-primitive-size-16);
@@ -170,13 +175,18 @@
   --ds-color-action-primary-hover-text: var(--ds-primitive-color-primary-900);
   --ds-color-action-primary-pressed: var(--ds-primitive-color-primary-400);
   --ds-color-action-disabled: var(--ds-primitive-color-neutral-500);
+  --ds-color-action-danger: var(--ds-primitive-color-state-error);
   --ds-color-option-default: var(--ds-primitive-color-primary-600);
   --ds-color-option-hover: var(--ds-primitive-color-primary-500);
   --ds-color-option-selected: var(--ds-primitive-color-primary-300);
   --ds-color-nav-active: var(--ds-primitive-color-secondary-600);
   --ds-color-nav-active-text: var(--ds-primitive-color-secondary-200);
+  --ds-color-nav-active-indicator: var(--ds-primitive-color-secondary-200);
   --ds-color-table-header: var(--ds-primitive-color-primary-500);
   --ds-color-table-row-hover: var(--ds-primitive-color-primary-600);
+  --ds-color-overlay: #000000b3;
+  --ds-color-chart-track: var(--ds-primitive-color-primary-900);
+  --ds-color-chart-fill: var(--ds-primitive-color-primary-300);
   color-scheme: dark;
 }
 
@@ -238,13 +248,18 @@
   --color-action-primary-hover-text: var(--ds-color-action-primary-hover-text);
   --color-action-primary-pressed: var(--ds-color-action-primary-pressed);
   --color-action-disabled: var(--ds-color-action-disabled);
+  --color-action-danger: var(--ds-color-action-danger);
   --color-option-default: var(--ds-color-option-default);
   --color-option-hover: var(--ds-color-option-hover);
   --color-option-selected: var(--ds-color-option-selected);
   --color-nav-active: var(--ds-color-nav-active);
   --color-nav-active-text: var(--ds-color-nav-active-text);
+  --color-nav-active-indicator: var(--ds-color-nav-active-indicator);
   --color-table-header: var(--ds-color-table-header);
   --color-table-row-hover: var(--ds-color-table-row-hover);
+  --color-overlay: var(--ds-color-overlay);
+  --color-chart-track: var(--ds-color-chart-track);
+  --color-chart-fill: var(--ds-color-chart-fill);
   --color-primary-100: var(--ds-primitive-color-primary-100);
   --color-primary-200: var(--ds-primitive-color-primary-200);
   --color-primary-300: var(--ds-primitive-color-primary-300);

@@ -19,3 +19,7 @@ Read [AGENTS.md](../../AGENTS.md) first.
 | [Avatar](./Avatar.md) | Round photo of a person, or an account icon when there is no photo. |
 | [Logo](./Logo.md) | DocPortal logo mark with optional word mark. |
 | [Icon](./Icon.md) | SVG icon from the design-system set. Color follows the text color. |
+| [Modal](./Modal.md) | Dialog on top of the page with a title and close button. Native `<dialog>`: focus is trapped, Esc and backdrop click close it. |
+| [Checkbox](./Checkbox.md) | Real checkbox with a visible label, drawn with the `checkbox` icons. |
+| [Textarea](./Textarea.md) | Multi-line text field with label, help and error — same look as `Input`. |
+| [Gauge](./Gauge.md) | Half-circle progress gauge 0–100. |

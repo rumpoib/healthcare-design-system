@@ -6,8 +6,8 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   icon: IconName;
   /** Accessible name — REQUIRED, because the button has no visible text. E.g. "Notifications". */
   label: string;
-  /** `ghost` = transparent (toolbars, headers). `filled` = round blue (e.g. call button). Default `ghost`. */
-  variant?: 'ghost' | 'filled';
+  /** `ghost` = transparent. `filled` = round blue (call). `raised` = white square with shadow (page header, Figma). Default `ghost`. */
+  variant?: 'ghost' | 'filled' | 'raised';
   size?: 24 | 32;
   ref?: Ref<HTMLButtonElement>;
 }
@@ -26,7 +26,9 @@ export function IconButton({ icon, label, variant = 'ghost', size = 24, classNam
         'inline-flex shrink-0 items-center justify-center rounded-full p-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'filled'
           ? 'bg-element-button text-text-on-color hover:bg-action-primary-hover hover:text-action-primary-hover-text'
-          : 'text-text-primary hover:bg-option-default',
+          : variant === 'raised'
+            ? 'rounded-sm bg-background-surface text-text-primary shadow-sm hover:bg-option-default'
+            : 'text-text-primary hover:bg-option-default',
         className,
       )}
       {...rest}

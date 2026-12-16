@@ -7,7 +7,7 @@ generated from the Figma file "Rumen's Design System".
 
 ## Commands
 
-- `npm run dev` — preview (tabs: Components, Tokens, Example screen; `?theme=dark` for dark)
+- `npm run dev` — preview: `#components`, `#tokens`, and the DocPortal app screens `#home` `#appointments` `#patients` `#balance` `#medications` `#reports` (`?theme=dark` for dark)
 - `npm run build` — regenerates tokens, runs the WCAG contrast check, type-checks, builds
 - `npm run tokens` — regenerate `src/styles/tokens.css` from `tokens/tokens.json`
 - `npm run check:contrast` — contrast check only

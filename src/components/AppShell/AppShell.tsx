@@ -66,7 +66,7 @@ export function AppShell({ nav, title, actions, children, className }: AppShellP
       {/* Mobile / tablet drawer */}
       {open && (
         <div className="fixed inset-0 z-40 desktop:hidden">
-          <div className="absolute inset-0 bg-primary-900/50" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} aria-hidden="true" />
           <div
             ref={drawerRef}
             id={drawerId}
