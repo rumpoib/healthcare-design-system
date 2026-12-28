@@ -64,7 +64,7 @@ export function Popover({ icon, label, title, badge = 0, variant = 'raised', siz
       {badge > 0 && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-xxs -top-xxs inline-flex min-w-6 items-center justify-center rounded-full bg-state-error px-xxs type-body-semibold-s text-text-on-state"
+          className="pointer-events-none absolute -right-xxs -top-xxs inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-state-error px-xxs type-body-semibold-s leading-none text-text-on-state"
         >
           {badge}
         </span>
