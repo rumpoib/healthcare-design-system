@@ -2,6 +2,7 @@
   "name": "healthcare-design-system",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Agentic design system for healthcare products — tokens and React components generated from Figma, documented for AI agents.",
   "type": "module",
   "scripts": {

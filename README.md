@@ -96,3 +96,7 @@ Only design-system values exist — Tailwind's default palette is removed.
 | Stroke | `border-w-sm`, `border-w-md` |
 | Layout | `ds-container`, `ds-grid` (4 / 8 / 12 columns), breakpoints `tablet:` (768px) and `desktop:` (1280px) |
 | Dark theme | add `data-theme="dark"` to `<html>` or any container |
+
+## License
+
+Copyright (c) 2026 Rumen I. Poibrenski. **All rights reserved.** The code is public so it can be viewed and evaluated; it may not be copied or reused without written permission. See [LICENSE](./LICENSE).
