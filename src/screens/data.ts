@@ -157,8 +157,9 @@ export const sampleAppointments: Appointment[] = [
   { id: 'a10', patient: 'Kenji Watanabe', type: 'Consultation', date: '2026-12-03', time: '15:45', price: 40, status: 'Confirmed' },
 ];
 
-/** Sample phone numbers (fictional 555 numbers) for the Call dialog. */
+/** Fictional Belgian-style sample numbers for the Call dialog (the 0400 mobile block is not in use). */
 export const phoneOf = (name: string) => {
   const n = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 10000, 7);
-  return `+359 88 555 ${String(n).padStart(4, '0')}`;
+  const d = String(n).padStart(4, '0');
+  return `+32 400 55 ${d.slice(0, 2)} ${d.slice(2)}`;
 };

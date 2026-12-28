@@ -138,7 +138,7 @@ function HelpDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
         </section>
         <section className="flex flex-col gap-xxs">
           <h3 className="type-heading-semibold-xs">Contact support</h3>
-          <p className="type-body-regular-s">Email: support@docportal.example · Phone: +359 2 555 0100</p>
+          <p className="type-body-regular-s">Email: support@docportal.example · Phone: +32 2 000 01 00</p>
           <p className="type-body-regular-s text-text-secondary">Monday–Friday, 8:00–18:00</p>
         </section>
         <Button className="w-full" onClick={onClose}>Close</Button>
