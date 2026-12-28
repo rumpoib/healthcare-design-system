@@ -1,6 +1,6 @@
 # Avatar
 
-Round photo of a person, or an account icon when there is no photo.
+Round photo of a person, or an account icon when there is no photo. The icon has a solid inner disc (`background/default`), so the page never shows through it.
 
 **Figma:** [Navigation / avatar](https://www.figma.com/design/Rid2IYX9nMBgOm1paUTCxo/Rumen-s-Design-System?node-id=546-8044) · **Code:** `src/components/Avatar/` · **Import:** `import { Avatar } from './src'`
 
